@@ -17,8 +17,8 @@ window.SYMPOSIUM = {
   notices: [],
   schedule: [
     {"time": "10:00–10:30", "type": "registration", "title": "Registration"},
-    {"time": "10:30–10:40", "type": "opening", "title": "Opening Remarks", "speaker": "Prof. Han Kyoung Choe", "affiliation": "Department Chair of BS, DGIST"},
-    {"time": "10:40–11:10", "type": "keynote", "title": "Keynote Lecture 1", "speaker": "Prof. Hyung Ju Park", "affiliation": "KBRI", "ref": "keynote-01"},
+    {"time": "10:30–10:40", "type": "opening", "title": "Opening Remarks", "speaker": "Prof. Hankyung Choe", "affiliation": "Department Chair of BS, DGIST"},
+    {"time": "10:40–11:10", "type": "keynote", "title": "Keynote Lecture 1", "speaker": "Prof. Hyungju Park", "affiliation": "KBRI", "ref": "keynote-01"},
     {"time": "11:10–11:40", "type": "oral", "title": "Student Oral Presentation", "talks": [{"label": "Student Oral Presentation 1", "ref": "oral-01", "title": "Overview of the Neurometabolism Lab and Insights into the Synergistic Anti-obesity Effects of Threonic Acid Combined with Intermittent Fasting", "speaker": "Sungjoon Oh", "affiliation": "Laboratory of Neuro-Metabolism"}, {"label": "Student Oral Presentation 2", "ref": "oral-02", "title": "Stage-Specific Synaptic Plasticity Alterations and Therapeutic Targets in the MAM Model of Schizophrenia", "speaker": "Byungsoo Kim", "affiliation": "Laboratory of Structural Learning and Neuromodulation"}]},
     {"time": "11:40–11:50", "type": "photo", "title": "Photo Time"},
     {"time": "11:50–13:30", "type": "lunch", "title": "Lunch Time & Poster Session", "ref": "posters"},
@@ -32,11 +32,11 @@ window.SYMPOSIUM = {
     {"time": "17:05–18:00", "type": "social", "title": "Team-Building Activity"}
   ],
   keynote: [
-    {"number": "01", "title": "", "speaker": "Prof. Hyung Ju Park", "affiliation": "KBRI", "time": "10:40"},
+    {"number": "01", "title": "", "speaker": "Prof. Hyungju Park", "affiliation": "KBRI", "time": "10:40"},
     {"number": "02", "title": "", "speaker": "Prof. Hanbin Jeong", "affiliation": "DGIST", "time": "13:30"}
   ],
   oral: [
-    {"number": "01", "title": "Overview of the Neurometabolism Lab and Insights into the Synergistic Anti-obesity Effects of Threonic Acid Combined with Intermittent Fasting", "speaker": "Sungjoon Oh", "affiliation": "Laboratory of Neuro-Metabolism", "abstract": "The Neurometabolism Lab, led by Professor Eun-Kyoung Kim, investigates how nutrient signals, metabolic hormones, and hypothalamic circuits coordinate the neural regulation of energy homeostasis. Our research encompasses brain–periphery metabolic communication, target discovery for appetite regulation, and metabolomics-driven mapping of metabolic pathways to guide diagnosis and therapy for metabolic diseases such as obesity. In this presentation, I introduce our lab’s research focus and highlight recent findings on a metabolite–based combinatorial approach for obesity treatment. We demonstrated that combining intermittent fasting (IF) with threonic acid (TA), a vitamin C-derived metabolite, led to greater reductions in body weight and food intake, along with enhanced energy expenditure and improved glycemic control in diet-induced obese mice compared with either intervention alone. These metabolic benefits were associated with the anorexigenic role of TA in reversing the fasting-induced upregulation of the hypothalamic orexigenic neuropeptides NPY and AGRP. Collectively, our findings suggest that the IF–TA combination represents a promising strategy to improve the therapeutic efficacy of obesity treatment."},
+    {"number": "01", "title": "Overview of the Neurometabolism Lab and Insights into the Synergistic Anti-obesity Effects of Threonic Acid Combined with Intermittent Fasting", "speaker": "Sungjoon Oh", "affiliation": "Laboratory of Neuro-Metabolism", "abstract": "The Neurometabolism Lab, led by Professor Eunkyoung Kim, investigates how nutrient signals, metabolic hormones, and hypothalamic circuits coordinate the neural regulation of energy homeostasis. Our research encompasses brain–periphery metabolic communication, target discovery for appetite regulation, and metabolomics-driven mapping of metabolic pathways to guide diagnosis and therapy for metabolic diseases such as obesity. In this presentation, I introduce our lab’s research focus and highlight recent findings on a metabolite–based combinatorial approach for obesity treatment. We demonstrated that combining intermittent fasting (IF) with threonic acid (TA), a vitamin C-derived metabolite, led to greater reductions in body weight and food intake, along with enhanced energy expenditure and improved glycemic control in diet-induced obese mice compared with either intervention alone. These metabolic benefits were associated with the anorexigenic role of TA in reversing the fasting-induced upregulation of the hypothalamic orexigenic neuropeptides NPY and AGRP. Collectively, our findings suggest that the IF–TA combination represents a promising strategy to improve the therapeutic efficacy of obesity treatment."},
     {"number": "02", "title": "Stage-Specific Synaptic Plasticity Alterations and Therapeutic Targets in the MAM Model of Schizophrenia", "speaker": "Byungsoo Kim", "affiliation": "Laboratory of Structural Learning and Neuromodulation", "abstract": "Schizophrenia is a severe psychiatric disorder in which current treatments mainly improve positive symptoms while leaving negative and cognitive deficits largely unresolved. The illness progresses through prodromal, active, and chronic stages, yet how circuit-level changes evolve across these stages remains unclear. Using the methylazoxymethanol acetate (MAM) neurodevelopmental mouse model, we will longitudinally profile behavior across disease stages, focusing on phenotypes relevant to positive and negative symptoms. In parallel, we will assess age-dependent changes in hippocampal synaptic plasticity (LTP/LTD) and neuronal excitability. We propose that distinct patterns of hippocampal dysfunction will emerge at each stage and correlate with specific behavioral abnormalities, defining critical windows of vulnerability. Based on these stage-specific signatures, we will test targeted pharmacological interventions to normalize circuit function. This work aims to identify stage-dependent biomarkers and therapeutic windows, providing a mechanistic framework for precision, temporally targeted interventions in schizophrenia."},
     {"number": "03", "title": "Stable olfactory receptor activation across odor complexity", "speaker": "Minseok Kim", "affiliation": "Laboratory of Animal Behavior and Circadian rhythm", "abstract": "Mechanisms underlying single odorant activation of specific olfactory receptors are well understood. However, how the olfactory system processes complex odor mixtures at the receptor level remains unclear. This study examined olfactory receptor activation patterns across odor complexities using phosphoTRAP analysis. For most mixtures, receptor activation patterns closely matched the linear sum of individual component responses. However, distinct receptor sets display non-linear responses unexplained by linear models. Mixture responses were generally located between component responses and often aligned with linear predictions, though some deviations indicated non-linear interactions. Total activated receptors remained relatively constant regardless of odor complexity, suggesting efficient coding that prevented receptor saturation as odorant components increased. These findings provide receptor-level evidence that the olfactory system encodes complex odors primarily through linear integration of receptor activity, with added specificity from non-linear responses in limited receptors, advancing understanding of how the olfactory system normalizes receptor activation in response to natural odors."},
     {"number": "04", "title": "", "speaker": "", "affiliation": ""}
@@ -52,7 +52,7 @@ window.SYMPOSIUM = {
     {"number": "P08", "title": "Slitrk paralogs configure excitatory synaptic specificity via different extracellular and intracellular mechanisms", "speaker": "Byeongchan Kim", "affiliation": "Laboratory of Synapse Disorder"},
     {"number": "P09", "title": "Sequence-function relationship of intrinsically disordered protein regions revealed by statistical sequence coevolution analysis", "speaker": "Joongyu Heo", "affiliation": "Laboratory of Protein Biophysics"},
     {"number": "P10", "title": "Comprehensive Cell-Cell Communication Dynamics in Axonal Injury Transcriptomics using Generative Model", "speaker": "Sangmin Park", "affiliation": "Laboratory of Protein Biophysics"},
-    {"number": "P11", "title": "High-Frequency Sonogenetics Enables Bidirectional Modulation of Striatal Circuits via Mechanosensitive Ion Channels", "speaker": "EunGyeong Cho", "affiliation": "Laboratory of Structural Learning and Neuromodulation"},
+    {"number": "P11", "title": "High-Frequency Sonogenetics Enables Bidirectional Modulation of Striatal Circuits via Mechanosensitive Ion Channels", "speaker": "Eungyeong Cho", "affiliation": "Laboratory of Structural Learning and Neuromodulation"},
     {"number": "P12", "title": "Real-time Spectral Unmixing Photometry for High-Precision Measurement of Multiple Neural Signals", "speaker": "Hyowon Kim", "affiliation": "Laboratory of Neural Dynamics"},
     {"number": "P13", "title": "Identification of Polystyrene-Degrading Bacteria in the Human Gut", "speaker": "Eunkyo Lee", "affiliation": "Laboratory of Environmental Biotechnology"}
   ],
@@ -77,24 +77,24 @@ window.SYMPOSIUM = {
   ],
   laboratories: [
     {"name": "Laboratory of Neurobehavior and Neural Circuits", "detail": "Prof. Kyuhyung Kim", "group": "In DGIST"},
-    {"name": "Laboratory of Brain Signal and Synapse Research", "detail": "Prof. Byung-Chang Suh", "group": "In DGIST"},
-    {"name": "Laboratory of Synapse and Circuits Dynamics", "detail": "Prof. Mean-Hwan Kim", "group": "In DGIST"},
-    {"name": "Laboratory of Neurometabolism", "detail": "Prof. Eun-Kyoung Kim", "group": "In DGIST"},
+    {"name": "Laboratory of Brain Signal and Synapse Research", "detail": "Prof. Byungchang Suh", "group": "In DGIST"},
+    {"name": "Laboratory of Synapse and Circuits Dynamics", "detail": "Prof. Meanhwan Kim", "group": "In DGIST"},
+    {"name": "Laboratory of Neurometabolism", "detail": "Prof. Eunkyoung Kim", "group": "In DGIST"},
     {"name": "Locomotor Neurocircuit Laboratory", "detail": "Prof. Myungin Baek", "group": "In DGIST"},
     {"name": "Laboratory of Chemical Senses", "detail": "Prof. Cheil Moon", "group": "In DGIST"},
-    {"name": "Synapse Disorder Laboratory", "detail": "Prof. Ji Won Um", "group": "In DGIST"},
-    {"name": "Laboratory of Neuronal Cell Death", "detail": "Prof. Seong-Woon Yu", "group": "In DGIST"},
-    {"name": "Laboratory of Molecular Psychiatry", "detail": "Prof. Yong-Seok Oh", "group": "In DGIST"},
+    {"name": "Synapse Disorder Laboratory", "detail": "Prof. Jiwon Um", "group": "In DGIST"},
+    {"name": "Laboratory of Neuronal Cell Death", "detail": "Prof. Seongwoon Yu", "group": "In DGIST"},
+    {"name": "Laboratory of Molecular Psychiatry", "detail": "Prof. Yongseok Oh", "group": "In DGIST"},
     {"name": "Laboratory of Protein Biophysics", "detail": "Prof. Wookyung Yu", "group": "In DGIST"},
     {"name": "Neural Dynamics Laboratory", "detail": "Prof. Kwang Lee", "group": "In DGIST"},
     {"name": "Laboratory of Environmental Biotechnology", "detail": "Prof. Sukkyoo Lee", "group": "In DGIST"},
     {"name": "Laboratory of Affective Neuroscience", "detail": "Prof. Hyosang Lee", "group": "In DGIST"},
-    {"name": "Laboratory of Neurodegenerative Diseases and Aging", "detail": "Prof. Sung Bae Lee", "group": "In DGIST"},
+    {"name": "Laboratory of Neurodegenerative Diseases and Aging", "detail": "Prof. Sungbae Lee", "group": "In DGIST"},
     {"name": "Laboratory of Axon Regeneration and Degeneration", "detail": "Prof. Yongcheol Cho", "group": "In DGIST"},
-    {"name": "Laboratory of Structural Learning and Neuromodulation", "detail": "Prof. Jung Ho Hyun", "group": "In DGIST"},
-    {"name": "Laboratory of Animal Behavior and Circadian rhythm", "detail": "Prof. Han Kyoung Choe", "group": "In DGIST"},
-    {"name": "Behavioral Neuroepigenetics Laboratory", "detail": "Prof. Ja Wook Koo", "group": "In KBRI"},
-    {"name": "Neurophysiology Laboratory", "detail": "Prof. Jong-Cheol Rah", "group": "In KBRI"},
+    {"name": "Laboratory of Structural Learning and Neuromodulation", "detail": "Prof. Jungho Hyun", "group": "In DGIST"},
+    {"name": "Laboratory of Animal Behavior and Circadian rhythm", "detail": "Prof. Hankyung Choe", "group": "In DGIST"},
+    {"name": "Behavioral Neuroepigenetics Laboratory", "detail": "Prof. Jawook Koo", "group": "In KBRI"},
+    {"name": "Neurophysiology Laboratory", "detail": "Prof. Jongcheol Rah", "group": "In KBRI"},
     {"name": "Cognitive Behavioral Neuroscience Laboratory", "detail": "Prof. Satoshi Kojima", "group": "In KBRI"},
     {"name": "Ion Channel Biophysics Laboratory", "detail": "Prof. Hyunho Lim", "group": "In KBRI"},
     {"name": "Neurodegenerative Disease Laboratory", "detail": "Prof. Hyangsook Hoe", "group": "In KBRI"},
@@ -103,7 +103,7 @@ window.SYMPOSIUM = {
   ],
   committee: [
     {"name": "Secretary-General", "detail": "Subeen Moon"},
-    {"name": "Academic Affairs Committee", "detail": "Yu-yeon Lee, Eunji Park, Yosep Shin, Yujin Ahn, Minjin Oh, Ok-Yi Jeong"},
+    {"name": "Academic Affairs Committee", "detail": "Yuyeon Lee, Eunji Park, Yosep Shin, Yujin Ahn, Minjin Oh, Okyi Jeong"},
     {"name": "Budget Committee", "detail": "Inah Bae, Jisoo Park, Jiyoung Park"},
     {"name": "Planning and Progress Committee", "detail": "Seojung Kim, Jinju Kim, Minyong Lee, Yelin Lee, Jinhee Lee, Gaeun Hyun"},
     {"name": "Publications Committee", "detail": "Juhee Choi, Yeongwon Gu, Eunkyo Lee, Woong Jeong, Woojin Hwang"}
