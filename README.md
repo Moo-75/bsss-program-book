@@ -74,7 +74,7 @@ window.SYMPOSIUM = {
 
 ## 에셋
 
-- `assets/art/*.webp`: 포스터 일러스트를 부품별(뇌, 아스트로사이트, 망점 원, 막단백질, 고리, 점 등)로 나눈 레이어. 아스트로사이트(`astrocyte.webp`)는 피드백에 따라 포스터의 뉴런 대신 Codex 이미지 생성으로 만든 그림입니다(원본: `../output/astrocyte-drafts/codex/astro_1_fibrous.png`, 투명 배경과 코발트 114F9F로 정리). 첫 화면에서 각자 조금씩 다르게 움직입니다. 위치는 `index.html`, 움직임은 `styles.css`의 `.art-*`에서 조정합니다.
+- `assets/art/*.webp`: 포스터 일러스트를 부품별(뇌, 세포, 망점 원, 막단백질, 점 등)로 나눈 레이어. 세포 그림(`cell.webp`)은 2026-12 프로그램북 표지 수동 수정본에서 가져온 그림(PowerPoint 질감 효과 적용)으로, 이전 아스트로사이트(`astrocyte.webp`)를 대신합니다. 고리·궤도 원(`ring.webp`, `orbit.webp`)은 표지와 맞춰 쓰지 않습니다. 원본: `../output/programbook-2026/assets/art-cover-cell.png`. 첫 화면에서 각자 조금씩 다르게 움직입니다. 위치는 `index.html`, 움직임은 `styles.css`의 `.art-*`에서 조정합니다.
 - `assets/bsss-band*.webp`, `dgist-logo.png`: 포스터 PDF에서 추출한 그래픽
 - `assets/BoonTook-Regular.woff`: 영문 표제 글꼴(SIL OFL, 라틴 문자만 남긴 subset). 본문은 Pretendard(jsDelivr CDN)로 표시됩니다. 화면 문구는 모두 영어입니다.
 

@@ -276,11 +276,9 @@ mark{background:var(--sky-soft);color:inherit;border-radius:3px;padding:0 1px}
 @media (max-width:699px){.hero-art{--k:2}}
 .hero-art img{animation:drift var(--t,7s) var(--d,0s) ease-in-out infinite;will-change:transform}
 .art-brain{--dy:-1.1%;--r:-.8deg;--t:8.3s;--d:-1s;transform-origin:50% 60%}
-.art-astrocyte{--dx:.6%;--dy:-1.4%;--r:3deg;--t:6.7s;--d:-3s;transform-origin:50% 55%}
+.art-cell{--dx:.6%;--dy:-1.4%;--r:3deg;--t:6.7s;--d:-3s;transform-origin:50% 55%}
 .art-halftone{--dy:.6%;--s:1.03;--t:10.1s;--d:-4s}
 .art-membrane{--dx:-.8%;--dy:-.9%;--r:-3.5deg;--t:7.4s;--d:-2s;transform-origin:45% 50%}
-.art-orbit{--dx:-1.6%;--dy:1%;--r:14deg;--t:9.2s;--d:-6s;transform-origin:35% 40%}
-.art-ring{--dx:1.4%;--dy:-1.3%;--r:-10deg;--s:1.05;--t:8.8s;--d:-5s}
 .art-dots{--dx:1%;--dy:1.6%;--r:6deg;--t:5.9s;--d:-1.5s}
 .art-circles{--dx:-1.2%;--dy:-1.5%;--s:1.06;--t:6.3s;--d:-3.7s}
 /* 스크롤하면 흩어지는 방향과 거리. app.js가 .is-scattered를 붙이고 떼면 전환으로 끝까지 이어서 움직인다 */
@@ -292,11 +290,9 @@ mark{background:var(--sky-soft);color:inherit;border-radius:3px;padding:0 1px}
 .now-banner[hidden]{display:none}
 .hero-foot,.hero-intro{position:relative;z-index:1}
 .art-brain{--sx:0px;--sy:-40px}
-.art-astrocyte{--sx:-70px;--sy:-110px}
+.art-cell{--sx:70px;--sy:-110px}
 .art-halftone{--sx:30px;--sy:-10px}
 .art-membrane{--sx:150px;--sy:-10px}
-.art-orbit{--sx:120px;--sy:-90px}
-.art-ring{--sx:-140px;--sy:-10px}
 .art-dots{--sx:-140px;--sy:-10px}
 .art-circles{--sx:-130px;--sy:-30px}
 
