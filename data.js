@@ -18,7 +18,7 @@ window.SYMPOSIUM = {
   schedule: [
     {"time": "10:00–10:30", "type": "registration", "title": "Registration"},
     {"time": "10:30–10:40", "type": "opening", "title": "Opening Remarks", "speaker": "Prof. Han Kyoung Choe", "affiliation": "Department Chair of BS, DGIST"},
-    {"time": "10:40–11:10", "type": "keynote", "title": "Keynote Lecture 1", "speaker": "Prof. Park Hyung-Ju", "affiliation": "KBRI", "ref": "keynote-01"},
+    {"time": "10:40–11:10", "type": "keynote", "title": "Keynote Lecture 1", "speaker": "Prof. Hyung Ju Park", "affiliation": "KBRI", "ref": "keynote-01"},
     {"time": "11:10–11:40", "type": "oral", "title": "Student Oral Presentation", "talks": [{"label": "Student Oral Presentation 1", "ref": "oral-01", "title": "Overview of the Neurometabolism Lab and Insights into the Synergistic Anti-obesity Effects of Threonic Acid Combined with Intermittent Fasting", "speaker": "Sungjoon Oh", "affiliation": "Laboratory of Neuro-Metabolism"}, {"label": "Student Oral Presentation 2", "ref": "oral-02", "title": "Stage-Specific Synaptic Plasticity Alterations and Therapeutic Targets in the MAM Model of Schizophrenia", "speaker": "Byungsoo Kim", "affiliation": "Laboratory of Structural Learning and Neuromodulation"}]},
     {"time": "11:40–11:50", "type": "photo", "title": "Photo Time"},
     {"time": "11:50–13:30", "type": "lunch", "title": "Lunch Time & Poster Session", "ref": "posters"},
@@ -32,7 +32,7 @@ window.SYMPOSIUM = {
     {"time": "17:05–18:00", "type": "social", "title": "Team-Building Activity"}
   ],
   keynote: [
-    {"number": "01", "title": "", "speaker": "Prof. Park Hyung-Ju", "affiliation": "KBRI", "time": "10:40"},
+    {"number": "01", "title": "", "speaker": "Prof. Hyung Ju Park", "affiliation": "KBRI", "time": "10:40"},
     {"number": "02", "title": "", "speaker": "Prof. Hanbin Jeong", "affiliation": "DGIST", "time": "13:30"}
   ],
   oral: [
