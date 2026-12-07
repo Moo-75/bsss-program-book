@@ -102,10 +102,10 @@ window.SYMPOSIUM = {
     {"name": "Neural Regeneration Laboratory", "detail": "Prof. Yoichi Kosodo", "group": "In KBRI"}
   ],
   committee: [
-    {"name": "Secretary-General", "detail": "Subeen Moon"},
-    {"name": "Academic Affairs Committee", "detail": "Yuyeon Lee, Eunji Park, Yosep Shin, Yujin Ahn, Minjin Oh, Okyi Jeong"},
-    {"name": "Budget Committee", "detail": "Inah Bae, Jisoo Park, Jiyoung Park"},
-    {"name": "Planning and Progress Committee", "detail": "Seojung Kim, Jinju Kim, Minyong Lee, Yelin Lee, Jinhee Lee, Gaeun Hyun"},
-    {"name": "Publications Committee", "detail": "Juhee Choi, Yeongwon Gu, Eunkyo Lee, Woong Jeong, Woojin Hwang"}
+    {"name": "Student Representative", "detail": "Jimin Lee"},
+    {"name": "Academic Affairs Committee", "detail": "Hyo Won Kim (Head), Sangsoo Jeon, Hyeon Chang Ju, Hasolbi Park"},
+    {"name": "Publications Committee", "detail": "Nayeong Kim (Head), Siheon Chae, Jaehyuk Jeon, Woo Chan Jeong, Eunseon Jun, Taeyeong Kim, Le Thi My Phuong, Gawon Lee, Jinhui Lee, Seom Lee"},
+    {"name": "Budget Committee", "detail": "Yeon-I Jeong (Head), Sohye Kim, Wonkeon Koo, Suryeo Park"},
+    {"name": "Planning and Progress Committee", "detail": "Hanseon Kim (Head), Yujeong Jeong, Seoin Kim, Sowon Kim, Taehyeon Kim, A-Hyeon Lee, Ja Eun Lee, Yeim Lee, Sangmin Park, Sujin Shin, Hyejin Song, Ye-na Song"}
   ]
 };
