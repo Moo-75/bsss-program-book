@@ -46,7 +46,7 @@ window.SYMPOSIUM = {
   rewarded: [{ number: "01", title: "발표 제목", speaker: "발표자", affiliation: "소속", abstract: "초록" }],
   awards:   [{ name: "시상 부문", detail: "설명" }],
   laboratories: [{ name: "연구실 이름", detail: "기관 및 책임교수" }],
-  committee:    [{ name: "분과 이름", detail: "위원 이름" }]
+  committee:    [{ name: "분과 이름", members: [{ name: "위원 이름", role: "Head", photo: "assets/committee/파일.webp" }] }]
 };
 ```
 

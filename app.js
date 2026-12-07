@@ -303,6 +303,39 @@
     target.replaceChildren(ul);
   }
 
+  // 운영위원회: 분과별로 사진 + 이름 카드. members가 없는 항목은 예전처럼 이름 목록(detail)으로 보인다
+  function renderCommittee() {
+    const target = $('committee-content');
+    const teams = list('committee');
+    if (!teams.length) { target.replaceChildren(node('p', 'muted', 'Organizing committee coming soon.')); return; }
+    const wrap = node('div', 'committee');
+    teams.forEach(team => {
+      const section = node('section', 'committee-team');
+      section.append(node('h3', 'committee-name', team.name || ''));
+      if (!Array.isArray(team.members)) {
+        if (team.detail) section.append(node('p', 'muted', team.detail));
+        wrap.append(section);
+        return;
+      }
+      const grid = node('ul', 'committee-grid' + (team.members.length === 1 ? ' is-single' : ''));
+      team.members.forEach(m => {
+        const li = node('li', 'committee-member' + (m.role ? ' has-role' : ''));
+        const frame = node('div', 'committee-photo');
+        if (m.photo) {
+          const img = node('img');
+          img.src = m.photo; img.alt = m.name || ''; img.loading = 'lazy'; img.decoding = 'async';
+          frame.append(img);
+        }
+        li.append(frame, node('strong', '', m.name || ''));
+        if (m.role) li.append(node('span', 'committee-role', m.role));
+        grid.append(li);
+      });
+      section.append(grid);
+      wrap.append(section);
+    });
+    target.replaceChildren(wrap);
+  }
+
   // 공지: 당일 변경 사항을 맨 위에 띄운다
   function renderNotices() {
     const target = $('notices');
@@ -761,7 +794,7 @@
     ['keynote', 'oral', 'flash', 'rewarded'].forEach(renderTalks);
     renderSimple('awards-content', list('awards'), 'Award categories and the ceremony order will appear here once confirmed.', 'Awards coming soon');
     renderSimple('laboratories-content', list('laboratories'), 'Participating laboratories coming soon.');
-    renderSimple('committee-content', list('committee'), 'Organizing committee coming soon.');
+    renderCommittee();
     renderSimple('prizes-content', list('prizes'), 'Prizes and events will appear here once decided.');
     $('poster-search').addEventListener('input', renderPosters);
     $('clear-search').addEventListener('click', () => { $('poster-search').value = ''; renderPosters(); $('poster-search').focus(); });

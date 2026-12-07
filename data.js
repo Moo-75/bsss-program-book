@@ -101,11 +101,48 @@ window.SYMPOSIUM = {
     {"name": "Neuro-immunology Laboratory", "detail": "Prof. Dogeun Kim", "group": "In KBRI"},
     {"name": "Neural Regeneration Laboratory", "detail": "Prof. Yoichi Kosodo", "group": "In KBRI"}
   ],
+  // 운영위원회: 분과마다 members 목록. role: "Head"는 분과장, photo는 assets/committee/ 안의 사진
   committee: [
-    {"name": "Student Representative", "detail": "Jimin Lee"},
-    {"name": "Academic Affairs Committee", "detail": "Hyo Won Kim (Head), Sangsoo Jeon, Hyeon Chang Ju, Hasolbi Park"},
-    {"name": "Publications Committee", "detail": "Nayeong Kim (Head), Siheon Chae, Jaehyuk Jeon, Woo Chan Jeong, Eunseon Jun, Taeyeong Kim, Le Thi My Phuong, Gawon Lee, Jinhui Lee, Seom Lee"},
-    {"name": "Budget Committee", "detail": "Yeon-I Jeong (Head), Sohye Kim, Wonkeon Koo, Suryeo Park"},
-    {"name": "Planning and Progress Committee", "detail": "Hanseon Kim (Head), Yujeong Jeong, Seoin Kim, Sowon Kim, Taehyeon Kim, A-Hyeon Lee, Ja Eun Lee, Yeim Lee, Sangmin Park, Sujin Shin, Hyejin Song, Ye-na Song"}
+    {"name": "Student Representative", "members": [
+      {"name": "Jimin Lee", "photo": "assets/committee/jimin-lee.webp"}
+    ]},
+    {"name": "Academic Affairs Committee", "members": [
+      {"name": "Hyo Won Kim", "role": "Head", "photo": "assets/committee/hyo-won-kim.webp"},
+      {"name": "Sangsoo Jeon", "photo": "assets/committee/sangsoo-jeon.webp"},
+      {"name": "Hyeon Chang Ju", "photo": "assets/committee/hyeon-chang-ju.webp"},
+      {"name": "Hasolbi Park", "photo": "assets/committee/hasolbi-park.webp"}
+    ]},
+    {"name": "Publications Committee", "members": [
+      {"name": "Nayeong Kim", "role": "Head", "photo": "assets/committee/nayeong-kim.webp"},
+      {"name": "Siheon Chae", "photo": "assets/committee/siheon-chae.webp"},
+      {"name": "Jaehyuk Jeon", "photo": "assets/committee/jaehyuk-jeon.webp"},
+      {"name": "Woo Chan Jeong", "photo": "assets/committee/woo-chan-jeong.webp"},
+      {"name": "Eunseon Jun", "photo": "assets/committee/eunseon-jun.webp"},
+      {"name": "Taeyeong Kim", "photo": "assets/committee/taeyeong-kim.webp"},
+      {"name": "Le Thi My Phuong", "photo": "assets/committee/le-thi-my-phuong.webp"},
+      {"name": "Gawon Lee", "photo": "assets/committee/gawon-lee.webp"},
+      {"name": "Jinhui Lee", "photo": "assets/committee/jinhui-lee.webp"},
+      {"name": "Seom Lee", "photo": "assets/committee/seom-lee.webp"}
+    ]},
+    {"name": "Budget Committee", "members": [
+      {"name": "Yeon-I Jeong", "role": "Head", "photo": "assets/committee/yeon-i-jeong.webp"},
+      {"name": "Sohye Kim", "photo": "assets/committee/sohye-kim.webp"},
+      {"name": "Wonkeon Koo", "photo": "assets/committee/wonkeon-koo.webp"},
+      {"name": "Suryeo Park", "photo": "assets/committee/suryeo-park.webp"}
+    ]},
+    {"name": "Planning and Progress Committee", "members": [
+      {"name": "Hanseon Kim", "role": "Head", "photo": "assets/committee/hanseon-kim.webp"},
+      {"name": "Yujeong Jeong", "photo": "assets/committee/yujeong-jeong.webp"},
+      {"name": "Seoin Kim", "photo": "assets/committee/seoin-kim.webp"},
+      {"name": "Sowon Kim", "photo": "assets/committee/sowon-kim.webp"},
+      {"name": "Taehyeon Kim", "photo": "assets/committee/taehyeon-kim.webp"},
+      {"name": "A-Hyeon Lee", "photo": "assets/committee/a-hyeon-lee.webp"},
+      {"name": "Ja Eun Lee", "photo": "assets/committee/ja-eun-lee.webp"},
+      {"name": "Yeim Lee", "photo": "assets/committee/yeim-lee.webp"},
+      {"name": "Sangmin Park", "photo": "assets/committee/sangmin-park.webp"},
+      {"name": "Sujin Shin", "photo": "assets/committee/sujin-shin.webp"},
+      {"name": "Hyejin Song", "photo": "assets/committee/hyejin-song.webp"},
+      {"name": "Ye-na Song", "photo": "assets/committee/ye-na-song.webp"}
+    ]}
   ]
 };
