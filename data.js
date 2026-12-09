@@ -142,7 +142,7 @@ window.SYMPOSIUM = {
       {"name": "Sangmin Park", "photo": "assets/committee/sangmin-park.webp"},
       {"name": "Sujin Shin", "photo": "assets/committee/sujin-shin.webp"},
       {"name": "Hyejin Song", "photo": "assets/committee/hyejin-song.webp"},
-      {"name": "Ye-na Song", "photo": "assets/committee/ye-na-song.webp"}
+      {"name": "Song Yena", "photo": "assets/committee/ye-na-song.webp"}
     ]}
   ]
 };
