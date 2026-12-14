@@ -427,6 +427,15 @@ a.schedule-talk:active{transform:scale(.99)}
 /* 연구실 기관별 소제목 */
 .simple-list .simple-group{padding:16px 4px 6px;border-bottom:2px solid var(--blue);font-family:var(--display);color:var(--blue);font-size:.8rem;letter-spacing:.06em}
 .simple-list .simple-group:first-child{padding-top:2px}
+/* 연구실 단체 사진 카드: 휴대폰 2열, 넓은 화면 3열. 사진 없는 항목·소제목은 한 줄 전체 */
+.simple-list.has-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.simple-list.has-photos>li{grid-column:1/-1}
+.simple-list.has-photos>li.has-photo{grid-column:auto;padding:12px 2px 14px}
+.simple-photo{display:block;aspect-ratio:3/2;margin-bottom:8px;border-radius:10px;overflow:hidden;background:var(--paper-2)}
+.simple-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.simple-list li.has-photo strong{font-size:.88rem;line-height:1.3}
+.simple-list li.has-photo span{font-size:.8rem}
+@media (min-width:700px){.simple-list.has-photos{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}}
 
 /* schedule-talk 모바일 압축: 시간표의 세부 발표 카드는 번호·제목·발표자만 (소속은 발표 항목에서 확인) */
 @media (max-width:699px){

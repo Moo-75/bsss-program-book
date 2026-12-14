@@ -287,7 +287,8 @@
       target.replaceChildren(emptyTitle ? empty(emptyTitle, emptyText) : node('p', 'muted', emptyText));
       return;
     }
-    const ul = node('ul', 'simple-list');
+    // photo가 있는 항목(연구실 단체 사진)은 사진 카드로, 없는 항목은 예전처럼 한 줄 목록으로 보인다
+    const ul = node('ul', 'simple-list' + (entries.some(item => item.photo) ? ' has-photos' : ''));
     let group;
     entries.forEach(item => {
       // group이 있으면 소속 기관별로 묶어 소제목을 단다 (In DGIST / In KBRI)
@@ -295,7 +296,17 @@
         group = item.group;
         ul.append(node('li', 'simple-group', group));
       }
-      const li = node('li');
+      const li = node('li', item.photo ? 'has-photo' : '');
+      if (item.photo) {
+        // 누르면 사진을 크게 볼 수 있게 원본 링크로 감싼다
+        const a = node('a', 'simple-photo');
+        a.href = item.photo; a.target = '_blank'; a.rel = 'noopener';
+        a.setAttribute('aria-label', `${item.name || ''} photo (opens in new tab)`);
+        const img = node('img');
+        img.src = item.photo; img.alt = item.name || ''; img.loading = 'lazy'; img.decoding = 'async';
+        a.append(img);
+        li.append(a);
+      }
       li.append(node('strong', '', item.name || ''));
       if (item.detail) li.append(node('span', '', item.detail));
       ul.append(li);
