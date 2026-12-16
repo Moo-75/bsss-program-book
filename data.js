@@ -1,7 +1,7 @@
 /* 확정된 정보만 입력하세요. 사용 방법과 항목 예시는 README.md를 참고하세요.
    ※ 지금은 임시 데이터입니다.
       - 시간표·기조강연 연사·Rewarded Talk 발표자: 15회 최종 스케줄표 기준 (2027-01-14, 제목 "Title"은 아직 미정)
-      - 구두발표(4명, 오전 배수현·정진환 / 오후 강대시·노지형)·포스터(18명)·플래시 토크(13명): 2026-12-16 받은 신청자 명단. 제목·초록은 아직 미수령
+      - 구두발표(4명, 오전 배수현·정진환 / 오후 강대시·노지형)·포스터(18명)·플래시 토크(13명): 2026-12-16 받은 신청자 명단(영어 이름은 연구실 홈페이지·논문 표기, 안하진·이유선은 못 찾아 추정). 제목·초록은 아직 미수령, 플래시 토크는 제목 없음
       - Rewarded Talk 2·3(Harin Kim, Byeongchan Kim)의 제목: 2025 포스터 제목을 임시로 사용
       - 시상 부문, 경품: 2024 프로그램북을 참고한 임시 항목
       실제 정보로 바꾼 뒤 draft 줄을 지우면 상단의 "임시 데이터" 안내가 사라집니다. */
@@ -23,7 +23,7 @@ window.SYMPOSIUM = {
     {"time": "11:40–11:50", "type": "photo", "title": "Photo Time"},
     {"time": "11:50–13:30", "type": "lunch", "title": "Lunch Time & Poster Session", "ref": "posters"},
     {"time": "13:30–14:00", "type": "keynote", "title": "Keynote Lecture 2", "speaker": "Prof. Hanbin Jeong", "affiliation": "DGIST", "ref": "keynote-02"},
-    {"time": "14:00–14:30", "type": "oral", "title": "Student Oral Presentation", "talks": [{"label": "Student Oral Presentation 3", "ref": "oral-03", "title": "", "speaker": "Dae-Si Kang", "affiliation": "Behavioral Neuroepigenetics Laboratory, KBRI"}, {"label": "Student Oral Presentation 4", "ref": "oral-04", "title": "", "speaker": "Ji-Hyeong Ro", "affiliation": "KBRI"}]},
+    {"time": "14:00–14:30", "type": "oral", "title": "Student Oral Presentation", "talks": [{"label": "Student Oral Presentation 3", "ref": "oral-03", "title": "", "speaker": "Dae-Si Kang", "affiliation": "Behavioral Neuroepigenetics Laboratory, KBRI"}, {"label": "Student Oral Presentation 4", "ref": "oral-04", "title": "", "speaker": "Ji-Hyeong Ro", "affiliation": "Brain Development Imaging Lab, KBRI"}]},
     {"time": "14:30–14:40", "type": "coffee", "title": "Coffee Break"},
     {"time": "14:40–16:00", "type": "flash", "title": "Flash Talk", "ref": "flash"},
     {"time": "16:00–16:45", "type": "rewarded", "title": "Rewarded Talk", "talks": [{"label": "Rewarded Talk 1", "ref": "rewarded-01", "title": "", "speaker": "Jimin Kim", "affiliation": "DGIST"}, {"label": "Rewarded Talk 2", "ref": "rewarded-02", "title": "Cell-type and regional role of core clock gene, Bmal1, in sleep homeostasis", "speaker": "Harin Kim", "affiliation": "DGIST"}, {"label": "Rewarded Talk 3", "ref": "rewarded-03", "title": "Slitrk paralogs configure excitatory synaptic specificity via different extracellular and intracellular mechanisms", "speaker": "Byeongchan Kim", "affiliation": "DGIST"}]},
@@ -39,42 +39,42 @@ window.SYMPOSIUM = {
     {"number": "01", "title": "", "speaker": "Soohyeon Bae", "affiliation": "Laboratory of Brain Signal and Synapse Research"},
     {"number": "02", "title": "", "speaker": "Jinhwan Jung", "affiliation": "Laboratory of Structural Learning and Neuromodulation"},
     {"number": "03", "title": "", "speaker": "Dae-Si Kang", "affiliation": "Behavioral Neuroepigenetics Laboratory, KBRI"},
-    {"number": "04", "title": "", "speaker": "Ji-Hyeong Ro", "affiliation": "KBRI"}
+    {"number": "04", "title": "", "speaker": "Ji-Hyeong Ro", "affiliation": "Brain Development Imaging Lab, KBRI"}
   ],
   posters: [
-    {"number": "P01", "title": "", "speaker": "Chanyoung Kim", "affiliation": "Laboratory of Animal Behavior and Circadian rhythm"},
+    {"number": "P01", "title": "", "speaker": "Chan Yeong Kim", "affiliation": "Laboratory of Animal Behavior and Circadian rhythm"},
     {"number": "P02", "title": "", "speaker": "Jihye Cho", "affiliation": "Laboratory of Neurobehavior and Neural Circuits"},
     {"number": "P03", "title": "", "speaker": "Semin Hwangbo", "affiliation": "Laboratory of Neurobehavior and Neural Circuits"},
     {"number": "P04", "title": "", "speaker": "Seunghee Oh", "affiliation": "Laboratory of Neurobehavior and Neural Circuits"},
-    {"number": "P05", "title": "", "speaker": "Hojin Nam", "affiliation": "Laboratory of Neurobehavior and Neural Circuits"},
-    {"number": "P06", "title": "", "speaker": "Taehyeon Kim", "affiliation": "Laboratory of Neurobehavior and Neural Circuits"},
+    {"number": "P05", "title": "", "speaker": "HoJin Nam", "affiliation": "Laboratory of Neurobehavior and Neural Circuits"},
+    {"number": "P06", "title": "", "speaker": "Taehyun Kim", "affiliation": "Laboratory of Neurobehavior and Neural Circuits"},
     {"number": "P07", "title": "", "speaker": "Yunseo Kim", "affiliation": "Laboratory of Neurobehavior and Neural Circuits"},
-    {"number": "P08", "title": "", "speaker": "Yonggeon Kim", "affiliation": "Locomotor Neurocircuit Laboratory"},
-    {"number": "P09", "title": "", "speaker": "Mingi Cho", "affiliation": "Laboratory of Neurodegenerative Diseases and Aging"},
-    {"number": "P10", "title": "", "speaker": "Haemin Kwon", "affiliation": "Laboratory of Neurodegenerative Diseases and Aging"},
+    {"number": "P08", "title": "", "speaker": "Yong Geon Kim", "affiliation": "Locomotor Neurocircuit Laboratory"},
+    {"number": "P09", "title": "", "speaker": "Min Gi Cho", "affiliation": "Laboratory of Neurodegenerative Diseases and Aging"},
+    {"number": "P10", "title": "", "speaker": "Hae Min Kwon", "affiliation": "Laboratory of Neurodegenerative Diseases and Aging"},
     {"number": "P11", "title": "", "speaker": "Sangsoo Jeon", "affiliation": "Laboratory of Environmental Biotechnology"},
     {"number": "P12", "title": "", "speaker": "Hyeon Chang Ju", "affiliation": "Laboratory of Chemical Senses"},
-    {"number": "P13", "title": "", "speaker": "Sehyun Hwang", "affiliation": "Laboratory of Molecular Psychiatry"},
+    {"number": "P13", "title": "", "speaker": "Sehyeon Hwang", "affiliation": "Laboratory of Molecular Psychiatry"},
     {"number": "P14", "title": "", "speaker": "Eungyeong Cho", "affiliation": "Laboratory of Structural Learning and Neuromodulation"},
-    {"number": "P15", "title": "", "speaker": "Seojeong Kim", "affiliation": "Laboratory of Affective Neuroscience"},
+    {"number": "P15", "title": "", "speaker": "Seojung Kim", "affiliation": "Laboratory of Affective Neuroscience"},
     {"number": "P16", "title": "", "speaker": "Gawon Lee", "affiliation": "Neural Dynamics Laboratory"},
     {"number": "P17", "title": "", "speaker": "Wonjin Yang", "affiliation": "Laboratory of Protein Biophysics"},
     {"number": "P18", "title": "", "speaker": "Juhyeong Jeon", "affiliation": "Laboratory of Protein Biophysics"}
   ],
   flash: [
     {"number": "01", "title": "", "speaker": "Jihye Seo", "affiliation": "Laboratory of Affective Neuroscience"},
-    {"number": "02", "title": "", "speaker": "Jahun Yoon", "affiliation": "Laboratory of Neurodegenerative Diseases and Aging"},
+    {"number": "02", "title": "", "speaker": "Ja Hoon Yoon", "affiliation": "Laboratory of Neurodegenerative Diseases and Aging"},
     {"number": "03", "title": "", "speaker": "Eunji Kim", "affiliation": "Laboratory of Neuronal Cell Death"},
-    {"number": "04", "title": "", "speaker": "Jimin Yu", "affiliation": "Laboratory of Neurometabolism"},
+    {"number": "04", "title": "", "speaker": "Ji-Min Yu", "affiliation": "Laboratory of Neurometabolism"},
     {"number": "05", "title": "", "speaker": "Hajin Ahn", "affiliation": "Laboratory of Axon Regeneration and Degeneration"},
     {"number": "06", "title": "", "speaker": "Yuseon Lee", "affiliation": "Laboratory of Environmental Biotechnology"},
-    {"number": "07", "title": "", "speaker": "Yunji Jeong", "affiliation": "Laboratory of Protein Biophysics"},
+    {"number": "07", "title": "", "speaker": "Yoonji Jeong", "affiliation": "Laboratory of Protein Biophysics"},
     {"number": "08", "title": "", "speaker": "Seungbeom Kim", "affiliation": "Laboratory of Synapse and Circuits Dynamics"},
-    {"number": "09", "title": "", "speaker": "Seunga Choi", "affiliation": "KBRI"},
-    {"number": "10", "title": "", "speaker": "Dabin Jeong", "affiliation": "Synapse Disorder Laboratory"},
+    {"number": "09", "title": "", "speaker": "Seung A Choi", "affiliation": "Neural Regeneration Laboratory, KBRI"},
+    {"number": "10", "title": "", "speaker": "Dabin Jung", "affiliation": "Synapse Disorder Laboratory"},
     {"number": "11", "title": "", "speaker": "Nayeon Kim", "affiliation": "Locomotor Neurocircuit Laboratory"},
     {"number": "12", "title": "", "speaker": "Yunseo Kim", "affiliation": "Laboratory of Neurobehavior and Neural Circuits"},
-    {"number": "13", "title": "", "speaker": "Jiseop Lim", "affiliation": "Optical Neurophysiology Laboratory"}
+    {"number": "13", "title": "", "speaker": "Jisup Lim", "affiliation": "Optical Neurophysiology Laboratory"}
   ],
   rewarded: [
     {"number": "01", "title": "", "speaker": "Jimin Kim", "affiliation": "DGIST", "time": "16:00"},

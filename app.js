@@ -90,8 +90,10 @@
       const label = node('span');
       // 섹션 제목과 겹치는 종류 표시는 생략하고, 발표 언어처럼 추가 정보가 있을 때만 보여 준다
       if (item.lang) label.append(node('span', 'entry-kind', `IN ${String(item.lang).toUpperCase()}`));
-      label.append(highlighted('span', 'entry-title', item.title || 'Title to be announced', term));
-      label.append(highlighted('span', 'entry-meta', join(item.speaker, item.affiliation, item.time) || 'Presenter to be announced', term));
+      // 플래시 토크는 제목 없이 발표자 이름을 제목 자리에 쓴다
+      const byName = kind === 'flash' && !item.title && item.speaker;
+      label.append(highlighted('span', 'entry-title', byName ? item.speaker : item.title || 'Title to be announced', term));
+      label.append(highlighted('span', 'entry-meta', join(byName ? '' : item.speaker, item.affiliation, item.time) || 'Presenter to be announced', term));
       // 긴 글(초록)은 접어 두고, 눌러서 연다는 것을 글자로 알려 준다 (문구는 styles.css의 .entry-more)
       const more = node('span', 'entry-more'); more.setAttribute('aria-hidden', 'true');
       label.append(more);
@@ -125,7 +127,7 @@
       body.append(memo(detail.id));
       const share = node('button', 'share', 'Share link to this talk');
       share.type = 'button';
-      share.addEventListener('click', () => shareLink(detail.id, item.title));
+      share.addEventListener('click', () => shareLink(detail.id, item.title || item.speaker));
       body.append(share);
       detail.append(summary, body);
 
