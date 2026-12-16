@@ -39,8 +39,9 @@
   let saved = new Set();
   try { saved = new Set(JSON.parse(localStorage.getItem(SAVE_KEY) || '[]')); } catch (error) { /* 저장소를 쓸 수 없으면 이번 방문 동안만 유지 */ }
   let savedOnly = false;
-  const POSTER_PREVIEW = 8;   // 포스터 목록을 접었을 때 보여 줄 개수
+  const PREVIEW = 5;   // 포스터·플래시 토크 목록을 접었을 때 보여 줄 개수
   let postersAll = false;
+  let flashAll = false;
   const STAR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.6l6.1-.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
   function toggleSave(id, button) {
     const on = !saved.has(id);
@@ -142,9 +143,28 @@
     return true;
   }
 
+  // 목록 아래에 펼치기/접기 버튼을 붙인다
+  function appendToggle(kind, expanded, total, noun, onToggle) {
+    const toggle = node('button', 'list-more', expanded ? 'Show less' : `Show all ${total} ${noun}`);
+    toggle.type = 'button';
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.addEventListener('click', () => {
+      onToggle();
+      if (!expanded) return;
+      $(kind).scrollIntoView({ block: 'start' });
+    });
+    $(`${kind}-content`).append(toggle);
+  }
+
   function renderTalks(kind) {
     const entries = list(kind).map((item, index) => ({ item, index }));
-    if (!renderEntries(kind, entries)) $(`${kind}-content`).replaceChildren(empty(...KINDS[kind].empty));
+    // 플래시 토크는 많아서 처음 몇 개만 보여 주고 나머지는 버튼으로 편다
+    const foldable = kind === 'flash' && entries.length > PREVIEW;
+    if (!renderEntries(kind, foldable && !flashAll ? entries.slice(0, PREVIEW) : entries)) {
+      $(`${kind}-content`).replaceChildren(empty(...KINDS[kind].empty));
+      return;
+    }
+    if (foldable) appendToggle(kind, flashAll, entries.length, 'flash talks', () => { flashAll = !flashAll; renderTalks(kind); });
   }
 
   function renderPosters() {
@@ -171,19 +191,9 @@
       return;
     }
     // 포스터가 많으면 처음 몇 개만 보여 주고 나머지는 버튼으로 편다 (검색·저장 보기에서는 전부 표시)
-    const foldable = !term && !savedOnly && filtered.length > POSTER_PREVIEW + 2;
-    renderEntries('posters', foldable && !postersAll ? filtered.slice(0, POSTER_PREVIEW) : filtered, term);
-    if (foldable) {
-      const toggle = node('button', 'list-more', postersAll ? 'Show less' : `Show all ${filtered.length} posters`);
-      toggle.type = 'button';
-      toggle.setAttribute('aria-expanded', String(postersAll));
-      toggle.addEventListener('click', () => {
-        postersAll = !postersAll;
-        renderPosters();
-        if (!postersAll) $('posters').scrollIntoView({ block: 'start' });
-      });
-      $('posters-content').append(toggle);
-    }
+    const foldable = !term && !savedOnly && filtered.length > PREVIEW;
+    renderEntries('posters', foldable && !postersAll ? filtered.slice(0, PREVIEW) : filtered, term);
+    if (foldable) appendToggle('posters', postersAll, filtered.length, 'posters', () => { postersAll = !postersAll; renderPosters(); });
   }
 
   // 포스터 배치도: data.js의 posterMap을 그린다. 없으면 포스터 번호(또는 예시 번호)로 임시 배치도를 만든다
@@ -594,6 +604,11 @@
       postersAll = true;
       $('poster-search').value = '';
       renderPosters();
+      target = document.getElementById(id);
+    }
+    if (!target && id.startsWith('flash-')) {
+      flashAll = true;
+      renderTalks('flash');
       target = document.getElementById(id);
     }
     if (target && target.tagName === 'DETAILS') {
