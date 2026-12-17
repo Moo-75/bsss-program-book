@@ -111,7 +111,9 @@
         }
         if (item.bio) body.append(node('p', '', item.bio));
       }
-      body.append(node('h3', '', 'ABSTRACT'), node('p', '', item.abstract || 'Abstract to be announced.'));
+      // 플래시 토크는 초록을 받지 않으므로, 초록이 없으면 그 칸을 아예 두지 않는다
+      if (item.abstract || kind !== 'flash') body.append(node('h3', '', 'ABSTRACT'), node('p', '', item.abstract || 'Abstract to be announced.'));
+      if (item.keywords) body.append(node('h3', '', 'KEYWORDS'), node('p', 'keywords', item.keywords));
       if (Array.isArray(item.publications) && item.publications.length) {
         body.append(node('h3', '', 'SELECTED PUBLICATIONS'));
         const ol = node('ol');
@@ -182,7 +184,7 @@
       return;
     }
     const filtered = all.filter(({ item, index }) => (!savedOnly || saved.has(entryId('posters', item, index))) &&
-      [entryNumber(item, index), item.title, item.speaker, item.affiliation]
+      [entryNumber(item, index), item.title, item.speaker, item.affiliation, item.keywords]
         .some(value => String(value || '').toLocaleLowerCase().includes(term)));
     updateMap(term || savedOnly ? new Set(filtered.map(({ item, index }) => entryNumber(item, index))) : null);
     $('poster-count').textContent = term || savedOnly ? `${filtered.length} / ${all.length} POSTERS` : `${all.length} POSTERS`;
