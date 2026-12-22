@@ -11,6 +11,13 @@
     if (text != null) el.textContent = String(text);
     return el;
   };
+  // 학술 표기(기울임·첨자)를 입힌 글자 조각을 el에 붙인다. 규칙은 notation.js
+  const MARK_TAG = { i: 'i', sup: 'sup', sub: 'sub' };
+  const richInto = (el, value) => {
+    window.notation(value).forEach(({ text, mark }) => el.append(mark ? node(MARK_TAG[mark], '', text) : document.createTextNode(text)));
+    return el;
+  };
+  const rich = (tag, className, value) => richInto(node(tag, className), value);
   const join = (...parts) => parts.filter(Boolean).join(' · ');
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const empty = (title, description) => {
@@ -66,14 +73,27 @@
   function highlighted(tag, className, text, term) {
     const el = node(tag, className);
     const value = String(text || '');
-    if (!term) { el.textContent = value; return el; }
-    const lower = value.toLocaleLowerCase();
-    let from = 0, at;
-    while ((at = lower.indexOf(term, from)) !== -1) {
-      el.append(document.createTextNode(value.slice(from, at)), node('mark', '', value.slice(at, at + term.length)));
-      from = at + term.length;
-    }
-    el.append(document.createTextNode(value.slice(from)));
+    if (!term) return richInto(el, value);
+    // 학술 표기 조각마다 검색어와 겹치는 부분만 <mark>로 감싼다 (강조해도 기울임·첨자가 유지됨)
+    const runs = window.notation(value);
+    const lower = runs.map(r => r.text).join('').toLocaleLowerCase();
+    const hits = [];
+    for (let at = lower.indexOf(term); at !== -1; at = lower.indexOf(term, at + term.length)) hits.push([at, at + term.length]);
+    let pos = 0;
+    runs.forEach(({ text: part, mark }) => {
+      const box = mark ? node(MARK_TAG[mark]) : el;
+      const end = pos + part.length;
+      let from = pos;
+      hits.forEach(([start, stop]) => {
+        const s = Math.max(start, pos), e = Math.min(stop, end);
+        if (s >= e) return;
+        box.append(document.createTextNode(part.slice(from - pos, s - pos)), node('mark', '', part.slice(s - pos, e - pos)));
+        from = e;
+      });
+      box.append(document.createTextNode(part.slice(from - pos)));
+      if (mark) el.append(box);
+      pos = end;
+    });
     return el;
   }
 
@@ -109,15 +129,22 @@
           row.append(img, node('strong', '', join(item.speaker, item.affiliation)));
           body.append(row);
         }
-        if (item.bio) body.append(node('p', '', item.bio));
+        if (item.bio) body.append(rich('p', '', item.bio));
       }
       // 플래시 토크는 초록을 받지 않으므로, 초록이 없으면 그 칸을 아예 두지 않는다
-      if (item.abstract || kind !== 'flash') body.append(node('h3', '', 'ABSTRACT'), node('p', '', item.abstract || 'Abstract to be announced.'));
-      if (item.keywords) body.append(node('h3', '', 'KEYWORDS'), node('p', 'keywords', item.keywords));
+      if (item.abstract || kind !== 'flash') body.append(node('h3', '', 'ABSTRACT'), rich('p', '', item.abstract || 'Abstract to be announced.'));
+      if (item.support) body.append(node('h3', '', 'SUPPORT'), node('p', 'support', item.support));
+      if (item.keywords) body.append(node('h3', '', 'KEYWORDS'), rich('p', 'keywords', item.keywords));
+      if (Array.isArray(item.references) && item.references.length) {
+        body.append(node('h3', '', 'REFERENCES'));
+        const ol = node('ol');
+        item.references.forEach(r => ol.append(node('li', '', r)));
+        body.append(ol);
+      }
       if (Array.isArray(item.publications) && item.publications.length) {
         body.append(node('h3', '', 'SELECTED PUBLICATIONS'));
         const ol = node('ol');
-        item.publications.forEach(p => ol.append(node('li', '', p)));
+        item.publications.forEach(p => ol.append(rich('li', '', p)));
         body.append(ol);
       }
       if (kind === 'posters') {
@@ -479,7 +506,7 @@
           const link = node(talk.ref ? 'a' : 'div', 'schedule-talk');
           if (talk.ref) link.href = `#${talk.ref}`;
           const text = node('span', 'schedule-talk-text');
-          text.append(node('small', '', talk.label || ''), node('span', '', talk.title || 'Title to be announced'));
+          text.append(node('small', '', talk.label || ''), rich('span', '', talk.title || 'Title to be announced'));
           link.append(text);
           const who = speakerBlock(talk);
           if (who) link.append(who);
@@ -702,7 +729,8 @@
       if (!saved.has(id)) return;
       const a = node('a');
       a.href = `#${id}`;
-      a.append(node('span', '', `${CHIP[kind]} ${entryNumber(item, index)}`), document.createTextNode(item.title || ''));
+      a.append(node('span', '', `${CHIP[kind]} ${entryNumber(item, index)}`));
+      richInto(a, item.title || '');
       const li = node('li'); li.append(a); links.push(li);
     }));
     box.hidden = !links.length;
