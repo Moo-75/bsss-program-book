@@ -412,11 +412,10 @@ a.schedule-talk:active{transform:scale(.99)}
 .schedule-row.is-now{background:var(--blue);color:var(--paper)}
 .schedule-row.is-now::before{background:var(--paper)}
 .schedule-row.is-now .schedule-time b,.schedule-row.is-now .schedule-time small,.schedule-row.is-now .schedule-title,.schedule-row.is-now .schedule-speaker strong,.schedule-row.is-now .schedule-speaker small,.schedule-row.is-now .schedule-meta,.schedule-row.is-now a.schedule-title::after{color:var(--paper)}
-.schedule-row.is-now .schedule-mark{background:var(--paper);border-color:var(--paper);color:var(--blue);animation:pulse-blue 1.8s ease-out infinite}
+.schedule-row.is-now .schedule-mark{background:var(--paper);border-color:var(--paper);color:var(--blue)}
 .schedule-row.is-now .schedule-talk{background:rgba(255,255,255,.12);border-left-color:var(--paper)}
 .schedule-row.is-now .schedule-talk-text small{color:var(--sky-soft)}
 .schedule-row.is-now .schedule-time::before{content:none}
-@keyframes pulse-blue{0%{box-shadow:0 0 0 0 rgba(238,226,223,.75)}100%{box-shadow:0 0 0 12px rgba(238,226,223,0)}}
 @media (min-width:700px){
   .schedule-list{--tc:6.2rem;--mk:46px;--gap:18px;--pad:14px}
   .schedule-time b{font-size:1.3rem}
@@ -513,16 +512,24 @@ a.schedule-talk:active{transform:scale(.99)}
 .axon-spark::before{content:"";position:absolute;left:50%;bottom:100%;width:3px;height:46px;margin-left:-1.5px;border-radius:3px;background:linear-gradient(to top,var(--sky-soft),transparent)}
 .axon.is-running .axon-spark{opacity:1}
 .schedule-mark{transition:border-color .3s}
-.schedule-mark.is-fired{border-color:var(--blue);animation:synapse .8s ease-out}
-@keyframes synapse{0%{box-shadow:0 0 0 0 rgba(14,90,170,.6)}35%{transform:scale(1.14)}100%{box-shadow:0 0 0 16px rgba(14,90,170,0);transform:none}}
+.axon-fill,.axon-spark{will-change:transform}
+/* 빛 효과: 그림자는 미리 그려 두고 투명도와 크기만 움직인다 (그림자 값을 움직이면 매 프레임 다시 그려 버벅거린다) */
+.schedule-mark{--glow:14,90,170}
+.schedule-row.is-now .schedule-mark{--glow:255,255,255}
+.schedule-mark::before,.schedule-mark:not(:empty)::after,.schedule-row::after{content:"";position:absolute;border-radius:inherit;pointer-events:none;opacity:0}
+.schedule-mark::before{inset:-2px;box-shadow:0 0 0 3px rgba(var(--glow),.7)}
+.schedule-mark:not(:empty)::after{inset:-2px;box-shadow:0 0 0 4px rgba(var(--glow),.22),0 0 20px 7px rgba(var(--glow),.6)}
+.schedule-row::after{inset:0;box-shadow:0 0 0 3px rgba(130,175,221,.75),0 0 26px 7px rgba(14,90,170,.5)}
+.schedule-mark.is-fired{border-color:var(--blue);animation:mark-pop .6s ease-out}
+.schedule-mark.is-fired::before{animation:mark-ring .9s ease-out}
+.schedule-row.is-now .schedule-mark{border-color:var(--paper)}
 /* 신호가 지금 시각의 순서에 멈추면 줄과 아이콘이 은은하게 숨쉬듯 빛난다 */
-.schedule-row.is-lit{z-index:1;animation:row-glow 2.4s ease-in-out infinite}
-.schedule-row.is-lit .schedule-mark{animation:mark-arrive .7s ease-out,mark-glow 2.4s ease-in-out .7s infinite}
-.schedule-row.is-lit:not(.is-now) .schedule-mark{animation:synapse .8s ease-out,mark-glow-blue 2.4s ease-in-out .8s infinite}
-@keyframes mark-glow-blue{0%,100%{box-shadow:0 0 0 3px rgba(130,175,221,.45),0 0 8px 2px rgba(14,90,170,.3)}50%{box-shadow:0 0 0 6px rgba(130,175,221,.6),0 0 22px 8px rgba(14,90,170,.6)}}
-@keyframes row-glow{0%,100%{box-shadow:0 0 0 2px rgba(130,175,221,.55),0 0 14px 2px rgba(14,90,170,.3)}50%{box-shadow:0 0 0 4px rgba(130,175,221,.8),0 0 30px 9px rgba(14,90,170,.55)}}
-@keyframes mark-arrive{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.95)}40%{transform:scale(1.22)}100%{transform:none;box-shadow:0 0 0 20px rgba(255,255,255,0)}}
-@keyframes mark-glow{0%,100%{box-shadow:0 0 6px 1px rgba(255,255,255,.45)}50%{box-shadow:0 0 18px 6px rgba(255,255,255,.9)}}
+.schedule-row.is-lit{z-index:1}
+.schedule-row.is-lit::after,.schedule-row.is-lit .schedule-mark::after{will-change:opacity;animation:glow-in .9s ease-out both,glow-breathe 1.8s ease-in-out .9s infinite alternate}
+@keyframes mark-pop{40%{transform:scale(1.14)}}
+@keyframes mark-ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes glow-in{from{opacity:0}to{opacity:1}}
+@keyframes glow-breathe{from{opacity:1}to{opacity:.4}}
 /* 지난 순서는 글자만 옅게 (줄 전체를 옅게 하면 신호선이 아이콘 위로 올라온다) */
 .schedule-row.is-past{opacity:1}
 .schedule-row.is-past>.schedule-time,.schedule-row.is-past>.schedule-info,.schedule-row.is-past .schedule-icon{opacity:.45}

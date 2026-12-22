@@ -710,32 +710,43 @@
     const fill = node('i', 'axon-fill'), spark = node('i', 'axon-spark');
     axon.append(fill, spark);
     host.append(axon);
-    let at = 0, frame = 0;
-    const step = () => {
-      frame = 0;
-      const top = host.getBoundingClientRect().top;
+    let at = 0, frame = 0, last = 0, lit = false;
+    let mid = [], first = 0, length = 0;
+    // 자리는 크기가 바뀔 때만 재고, 매 프레임에는 스크롤 위치 하나만 읽는다
+    const measure = () => {
+      const box = host.getBoundingClientRect();
       const boxes = marks.map(mark => mark.getBoundingClientRect());
-      const mid = boxes.map(b => b.top + b.height / 2 - top);
-      const first = mid[0], length = mid[mid.length - 1] - first;
-      const reach = innerHeight * .6 - top - first;
-      const limit = stopRow === null ? length : mid[stopRow] - first;
-      const goal = Math.max(0, Math.min(limit, reach));
-      at += (goal - at) * .16;
-      if (Math.abs(goal - at) < .5) at = goal;
-      axon.style.left = `${boxes[0].left + boxes[0].width / 2 - host.getBoundingClientRect().left}px`;
+      mid = boxes.map(b => b.top + b.height / 2 - box.top);
+      first = mid[0];
+      length = mid[mid.length - 1] - first;
+      axon.style.left = `${boxes[0].left + boxes[0].width / 2 - box.left}px`;
       axon.style.top = `${first}px`;
       axon.style.height = `${length}px`;
+    };
+    const step = time => {
+      frame = 0;
+      const reach = innerHeight * .6 - host.getBoundingClientRect().top - first;
+      const limit = stopRow === null ? length : mid[stopRow] - first;
+      const goal = Math.max(0, Math.min(limit, reach));
+      // 화면 주사율이나 끊긴 프레임과 상관없이 같은 빠르기로 따라간다
+      const dt = last ? Math.min(64, Math.max(0, time - last)) : 16;
+      at += (goal - at) * (1 - Math.exp(-dt / 95));
+      if (Math.abs(goal - at) < .5) at = goal;
+      // 멈춘 자리 근처에서 조금 스크롤해도 켜졌다 꺼졌다 하지 않게, 끌 때는 여유를 둔다
+      lit = stopRow !== null && stopLit && at >= limit - (lit ? 24 : 2) && at <= limit + 2;
       fill.style.transform = `scaleY(${length ? at / length : 0})`;
       spark.style.transform = `translateY(${at}px)`;
-      axon.classList.toggle('is-running', at > 0 && at < limit);
+      axon.classList.toggle('is-running', at > 0 && at < limit && !lit);
       marks.forEach((mark, i) => mark.classList.toggle('is-fired', at > 0 && at >= mid[i] - first - 2));
-      rows.forEach((row, i) => row.classList.toggle('is-lit', i === stopRow && stopLit && reach >= limit && at >= limit - 2));
+      rows.forEach((row, i) => row.classList.toggle('is-lit', lit && i === stopRow));
+      last = at !== goal ? time : 0;
       if (at !== goal) request();
     };
     const request = () => { if (!frame) frame = requestAnimationFrame(step); };
+    measure();
     moveSignal = request;
     addEventListener('scroll', request, { passive: true });
-    if ('ResizeObserver' in window) new ResizeObserver(request).observe(host);
+    if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); request(); }).observe(host);
     request();
   }
 
