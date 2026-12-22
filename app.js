@@ -50,9 +50,24 @@
   let postersAll = false;
   let flashAll = false;
   const STAR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.6l6.1-.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  // 저장할 때 별이 튀며 작은 점이 퍼진다
+  function burst(button) {
+    if (reducedMotion()) return;
+    button.querySelector('.burst')?.remove();
+    const box = node('span', 'burst');
+    box.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 8; i++) {
+      const dot = node('i');
+      dot.style.setProperty('--a', `${i * 45 + 22}deg`);
+      box.append(dot);
+    }
+    button.append(box);
+    setTimeout(() => box.remove(), 800);
+  }
   function toggleSave(id, button) {
     const on = !saved.has(id);
     if (on) saved.add(id); else saved.delete(id);
+    if (on) burst(button);
     try { localStorage.setItem(SAVE_KEY, JSON.stringify([...saved])); } catch (error) { /* 무시 */ }
     button.setAttribute('aria-pressed', String(on));
     toast(on ? 'Saved · find it under MENU' : 'Removed from saved');
@@ -97,23 +112,51 @@
     return el;
   }
 
+  // 기조강연 카드: 큰 사진(둘레의 원은 화면에 들어올 때 그려진다)과 연사 정보
+  function keynotePortrait(item) {
+    const box = node('span', 'portrait');
+    if (item.photo) {
+      const img = node('img');
+      img.src = item.photo; img.alt = ''; img.width = 800; img.height = 800;
+      box.append(img);
+    } else {
+      box.append(icon('keynote'));
+    }
+    box.insertAdjacentHTML('beforeend', '<svg class="portrait-svg" viewBox="0 0 100 100" aria-hidden="true"><circle class="portrait-ring" cx="50" cy="50" r="48" pathLength="1"/></svg><i aria-hidden="true"></i>');
+    return box;
+  }
+  function keynoteLabel(item, index) {
+    const slot = list('schedule').find(row => row.ref === entryId('keynote', item, index));
+    const tag = node('span', 'keynote-tag', `KEYNOTE LECTURE ${entryNumber(item, index)}`);
+    const time = (slot && slot.time) || item.time;
+    const parts = [tag, node('strong', 'keynote-name', item.speaker || 'Speaker to be announced')];
+    const meta = node('span', 'keynote-meta');
+    if (item.affiliation) meta.append(node('span', '', item.affiliation));
+    if (time) meta.append(node('span', 'keynote-time', time));
+    parts.push(meta, rich('span', 'keynote-title', item.title || 'Title to be announced'));
+    return parts;
+  }
+
   function renderEntries(kind, entries, term = '') {
     const target = $(`${kind}-content`);
     if (!entries.length) return false;
     const root = node('div', 'entry-list');
     entries.forEach(({ item, index }) => {
-      const wrap = node('div', 'entry-item');
+      const isKeynote = kind === 'keynote';
+      const wrap = node('div', `entry-item${isKeynote ? ' keynote-card' : ''}`);
       const detail = node('details', 'entry');
       detail.id = entryId(kind, item, index);
       const summary = node('summary');
-      summary.append(highlighted('span', 'entry-no', entryNumber(item, index), term));
+      if (isKeynote) summary.append(keynotePortrait(item));
+      else summary.append(highlighted('span', 'entry-no', entryNumber(item, index), term));
       const label = node('span');
       // 섹션 제목과 겹치는 종류 표시는 생략하고, 발표 언어처럼 추가 정보가 있을 때만 보여 준다
       if (item.lang) label.append(node('span', 'entry-kind', `IN ${String(item.lang).toUpperCase()}`));
       // 플래시 토크는 제목 없이 발표자 이름을 제목 자리에 쓴다
       const byName = kind === 'flash' && !item.title && item.speaker;
-      label.append(highlighted('span', 'entry-title', byName ? item.speaker : item.title || 'Title to be announced', term));
-      label.append(highlighted('span', 'entry-meta', join(byName ? '' : item.speaker, item.affiliation, item.time) || 'Presenter to be announced', term));
+      if (isKeynote) label.append(...keynoteLabel(item, index));
+      else label.append(highlighted('span', 'entry-title', byName ? item.speaker : item.title || 'Title to be announced', term));
+      if (!isKeynote) label.append(highlighted('span', 'entry-meta', join(byName ? '' : item.speaker, item.affiliation, item.time) || 'Presenter to be announced', term));
       // 긴 글(초록)은 접어 두고, 눌러서 연다는 것을 글자로 알려 준다 (문구는 styles.css의 .entry-more)
       const more = node('span', 'entry-more'); more.setAttribute('aria-hidden', 'true');
       label.append(more);
@@ -123,7 +166,7 @@
       const body = node('div', 'entry-body');
       if (item.photo || item.bio) {
         body.append(node('h3', '', 'SPEAKER'));
-        if (item.photo) {
+        if (item.photo && !isKeynote) {   // 기조강연 사진은 카드 위쪽에 이미 크게 있다
           const row = node('div', 'speaker');
           const img = node('img'); img.src = item.photo; img.alt = item.speaker || ''; img.loading = 'lazy';
           row.append(img, node('strong', '', join(item.speaker, item.affiliation)));
@@ -276,26 +319,62 @@
     body.replaceChildren(...nodes);
   }
 
+  // 검색에 맞는 번호가 차례로 떠오르게 한다
+  function popBoards(boards) {
+    if (reducedMotion()) return;
+    boards.forEach((board, i) => {
+      board.style.setProperty('--i', Math.min(i, 17));
+      board.classList.remove('is-pop');
+      void board.offsetWidth;
+      board.classList.add('is-pop');
+    });
+  }
+
   function updateMap(matches) {
+    const fresh = [];
     document.querySelectorAll('.board').forEach(board => {
       const number = board.dataset.number;
       const index = list('posters').findIndex((item, i) => entryNumber(item, i) === number);
       board.classList.toggle('is-saved', index !== -1 && saved.has(entryId('posters', list('posters')[index], index)));
+      if (matches && matches.has(number) && !board.classList.contains('is-match')) fresh.push(board);
+      else if (!matches || !matches.has(number)) board.classList.remove('is-pop');
       board.classList.toggle('is-match', !!matches && matches.has(number));
       board.classList.toggle('is-dim', !!matches && !matches.has(number));
     });
+    popBoards(fresh);
   }
 
-  // 포스터 초록에서 "배치도에서 위치 보기"를 누르면 배치도의 해당 자리를 깜빡여 보여 준다
+  // 포스터 초록에서 "배치도에서 위치 보기"를 누르면 배치도의 해당 자리에서 물결이 퍼지고, 가까운 판부터 차례로 출렁인다
+  let locateTimer;
+  function ripple(board) {
+    const area = board.closest('.map-area');
+    const from = board.getBoundingClientRect(), base = area.getBoundingClientRect();
+    const cx = from.left + from.width / 2, cy = from.top + from.height / 2;
+    const ring = node('span', 'map-ripple');
+    ring.setAttribute('aria-hidden', 'true');
+    ring.style.left = `${cx - base.left - area.clientLeft}px`;
+    ring.style.top = `${cy - base.top - area.clientTop}px`;
+    ring.append(node('i'), node('i'), node('i'));
+    area.append(ring);
+    const boards = [...area.querySelectorAll('.board')].filter(el => el !== board);
+    boards.forEach(el => {
+      const r = el.getBoundingClientRect();
+      const far = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy);
+      if (el.animate) el.animate([{ transform: 'none' }, { transform: 'translateY(-5px) scale(1.06)', offset: .4 }, { transform: 'none' }], { duration: 460, delay: far * 2.6, easing: 'ease-out' });
+    });
+    setTimeout(() => ring.remove(), 3000);
+  }
   function locateBoard(number) {
     const board = $(boardId(number));
     if (!board) { toast('No position on the map yet'); return; }
     $('poster-map').open = true;
     board.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
-    board.classList.remove('is-located');
-    void board.offsetWidth;
+    document.querySelectorAll('.board.is-located').forEach(el => el.classList.remove('is-located'));
+    document.querySelectorAll('.map-ripple').forEach(el => el.remove());
+    clearTimeout(locateTimer);
     board.classList.add('is-located');
-    setTimeout(() => board.classList.remove('is-located'), 3200);
+    if (!reducedMotion()) setTimeout(() => ripple(board), 450);   // 화면이 배치도로 옮겨 간 뒤에
+    locateTimer = setTimeout(() => board.classList.remove('is-located'), 4200);
   }
 
   // 발표별 메모 (종이 프로그램북의 Note 페이지 대신). 이 기기의 브라우저에만 저장된다
@@ -331,6 +410,7 @@
     // photo가 있는 항목(연구실 단체 사진)은 사진 카드로, 없는 항목은 예전처럼 한 줄 목록으로 보인다
     const ul = node('ul', 'simple-list' + (entries.some(item => item.photo) ? ' has-photos' : ''));
     let group;
+    const shots = [];
     entries.forEach(item => {
       // group이 있으면 소속 기관별로 묶어 소제목을 단다 (In DGIST / In KBRI)
       if (item.group && item.group !== group) {
@@ -338,11 +418,17 @@
         ul.append(node('li', 'simple-group', group));
       }
       const li = node('li', item.photo ? 'has-photo' : '');
+      const shot = item.photo ? shots.push(item) - 1 : -1;
       if (item.photo) {
-        // 누르면 사진을 크게 볼 수 있게 원본 링크로 감싼다
+        // 누르면 화면 안에서 크게 보여 준다. 새 탭으로 열기(Ctrl+클릭)는 원본 링크로 그대로 된다
         const a = node('a', 'simple-photo');
         a.href = item.photo; a.target = '_blank'; a.rel = 'noopener';
-        a.setAttribute('aria-label', `${item.name || ''} photo (opens in new tab)`);
+        a.setAttribute('aria-label', `View larger photo: ${item.name || ''}`);
+        a.addEventListener('click', e => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || !$('lightbox').showModal) return;
+          e.preventDefault();
+          openLightbox(shots, shot, a);
+        });
         const img = node('img');
         img.src = item.photo; img.alt = item.name || ''; img.loading = 'lazy'; img.decoding = 'async';
         a.append(img);
@@ -353,6 +439,51 @@
       ul.append(li);
     });
     target.replaceChildren(ul);
+  }
+
+  // 사진 크게 보기: 누른 사진 자리에서 커지고, 옆으로 밀거나 화살표로 넘긴다
+  const lightbox = { items: [], at: 0 };
+  function showShot(at, step) {
+    const { items } = lightbox;
+    lightbox.at = (at + items.length) % items.length;
+    const item = items[lightbox.at];
+    const img = $('lightbox-img');
+    img.src = item.photo; img.alt = item.name || '';
+    $('lightbox-name').textContent = item.name || '';
+    $('lightbox-detail').textContent = join(item.detail, String(item.group || '').replace(/^In /, ''));
+    $('lightbox-count').textContent = `${lightbox.at + 1} / ${items.length}`;
+    if (step && !reducedMotion() && img.animate) img.animate([{ opacity: 0, transform: `translateX(${step * 48}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  function openLightbox(items, at, from) {
+    lightbox.items = items;
+    showShot(at, 0);
+    $('lightbox').showModal();
+    const img = $('lightbox-img');
+    const a = from.getBoundingClientRect(), b = img.getBoundingClientRect();
+    if (reducedMotion() || !img.animate || !b.width) return;
+    img.animate([{ transformOrigin: '0 0', transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  function setupLightbox() {
+    const box = $('lightbox');
+    const go = step => showShot(lightbox.at + step, step);
+    $('lightbox-prev').addEventListener('click', () => go(-1));
+    $('lightbox-next').addEventListener('click', () => go(1));
+    $('lightbox-close').addEventListener('click', () => box.close());
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+    box.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === 'ArrowRight') go(1);
+    });
+    let startX = null;
+    const img = $('lightbox-img');
+    img.addEventListener('pointerdown', e => { startX = e.clientX; });
+    img.addEventListener('pointercancel', () => { startX = null; });
+    addEventListener('pointerup', e => {
+      if (startX == null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    });
   }
 
   // 운영위원회: 분과별로 사진 + 이름 카드. members가 없는 항목은 예전처럼 이름 목록(detail)으로 보인다
@@ -527,6 +658,52 @@
     target.replaceChildren(root);
   }
 
+  // 시간표의 세로선을 축삭처럼 써서, 스크롤하면 신호가 선을 따라 내려가고 닿은 아이콘이 반짝인다.
+  // 행사 당일에는 스크롤 대신 현재 시각을 따라 진행 중인 순서에 머문다 (liveSpot: 줄 번호와 진행 정도)
+  let liveSpot = null;
+  let moveSignal = () => {};
+  function setupSignal() {
+    const host = $('schedule-content');
+    const marks = [...host.querySelectorAll('.schedule-mark')];
+    if (marks.length < 2 || reducedMotion()) return;
+    const axon = node('div', 'axon');
+    axon.setAttribute('aria-hidden', 'true');
+    const fill = node('i', 'axon-fill'), spark = node('i', 'axon-spark');
+    axon.append(fill, spark);
+    host.append(axon);
+    let at = 0, frame = 0;
+    const step = () => {
+      frame = 0;
+      const top = host.getBoundingClientRect().top;
+      const boxes = marks.map(mark => mark.getBoundingClientRect());
+      const mid = boxes.map(b => b.top + b.height / 2 - top);
+      const first = mid[0], length = mid[mid.length - 1] - first;
+      let goal;
+      if (liveSpot) {
+        const next = mid[Math.min(liveSpot.row + 1, mid.length - 1)];
+        goal = mid[liveSpot.row] + (next - mid[liveSpot.row]) * liveSpot.part - first;
+      } else {
+        goal = innerHeight * .6 - top - first;
+      }
+      goal = Math.max(0, Math.min(length, goal));
+      at += (goal - at) * .16;
+      if (Math.abs(goal - at) < .5) at = goal;
+      axon.style.left = `${boxes[0].left + boxes[0].width / 2 - host.getBoundingClientRect().left}px`;
+      axon.style.top = `${first}px`;
+      axon.style.height = `${length}px`;
+      fill.style.transform = `scaleY(${length ? at / length : 0})`;
+      spark.style.transform = `translateY(${at}px)`;
+      axon.classList.toggle('is-running', at > 0 && (at < length || !!liveSpot));
+      marks.forEach((mark, i) => mark.classList.toggle('is-fired', at > 0 && at >= mid[i] - first - 2));
+      if (at !== goal) request();
+    };
+    const request = () => { if (!frame) frame = requestAnimationFrame(step); };
+    moveSignal = request;
+    addEventListener('scroll', request, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(request).observe(host);
+    request();
+  }
+
   // 당일: 시간표 강조 + 어느 위치에서나 보이는 NOW 띠
   function updateNow() {
     const entries = list('schedule');
@@ -537,7 +714,8 @@
     const today = !!event.date && localDate(now) === event.date;
     document.documentElement.classList.toggle('has-live', false);
     live.hidden = true;
-    if (!today || !rows.length) { banner.hidden = true; return; }
+    liveSpot = null;
+    if (!today || !rows.length) { banner.hidden = true; moveSignal(); return; }
     const minutes = now.getHours() * 60 + now.getMinutes();
     const times = scheduleTimes(entries);
     let current = -1, next = -1;
@@ -549,6 +727,13 @@
       else if (t.start <= minutes) { rows[i].classList.add('is-now'); current = i; }
       else if (next === -1) { rows[i].classList.add('is-next'); next = i; }
     });
+    if (current !== -1) {
+      const { start, end } = times[current];
+      liveSpot = { row: current, part: end > start ? Math.min(1, (minutes - start) / (end - start)) : 0 };
+    } else {
+      liveSpot = { row: next !== -1 ? next : rows.length - 1, part: 0 };
+    }
+    moveSignal();
     const lines = [];
     const line = (label, i) => {
       const p = node('p');
@@ -796,8 +981,22 @@
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     update();
 
-    if (reducedMotion() || !('IntersectionObserver' in window)) return;
+    const cards = document.querySelectorAll('.keynote-card');
+    if (reducedMotion() || !('IntersectionObserver' in window)) { cards.forEach(card => card.classList.add('in')); return; }
     rollDate();
+
+    // 기조강연 사진 둘레의 원, 연구실 사진: 화면에 들어올 때 한 번씩
+    const once = new IntersectionObserver(items => items.forEach(item => {
+      if (!item.isIntersecting) return;
+      item.target.classList.add('in');
+      once.unobserve(item.target);
+    }), { threshold: .25 });
+    cards.forEach(card => once.observe(card));
+    document.querySelectorAll('.simple-list li.has-photo').forEach((li, i) => {
+      li.style.setProperty('--i', i % 6);
+      li.classList.add('photo-wait');
+      once.observe(li);
+    });
 
     // 첫 화면에서 스크롤하면 일러스트 부품이 흩어지고, 다시 올라오면 모인다.
     // 스크롤 위치를 그대로 따라가지 않고, 방향이 정해지는 순간 CSS 전환으로 끝까지 이어서 재생한다
@@ -875,6 +1074,9 @@
     renderPosters();
     watchSections();
     setupMotion();
+    setupSignal();
+    setupLightbox();
+    $('poster-map').addEventListener('toggle', () => { if ($('poster-map').open) popBoards([...document.querySelectorAll('.board.is-match')]); });
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
     addEventListener('offline', () => toast('You are offline · showing saved content'));
