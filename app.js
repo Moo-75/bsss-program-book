@@ -451,7 +451,7 @@
     box.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
     return box;
   }
-  // 쉬는 시간 성격의 순서는 옅게, 강연은 강조색으로 보여 준다
+  // 쉬는 시간 성격의 순서는 옅게, 강연은 강조색으로 보여 준다 (점심·포스터 세션처럼 이어지는 내용이 있으면 옅게 하지 않는다)
   const QUIET = ['registration', 'photo', 'lunch', 'coffee', 'break'];
   const FEATURE = ['keynote', 'social'];
 
@@ -461,6 +461,12 @@
     if (item.speaker) box.append(node('strong', '', item.speaker));
     if (item.affiliation) box.append(node('small', '', item.affiliation));
     return box;
+  }
+
+  // 'Student Oral Presentation 1' → 'ORAL 1' (좁은 화면에서 제목이 보일 자리를 남긴다)
+  function shortLabel(type, label) {
+    const number = (String(label || '').match(/(\d+)\s*$/) || [])[1];
+    return number && CHIP[type] ? `${CHIP[type]} ${number}` : label || '';
   }
 
   function renderSchedule() {
@@ -473,7 +479,7 @@
     const root = node('ol', 'schedule-list');
     entries.forEach((item, i) => {
       const type = item.type || '';
-      const row = node('li', `schedule-row type-${type}${QUIET.includes(type) ? ' is-quiet' : ''}${FEATURE.includes(type) ? ' is-feature' : ''}`);
+      const row = node('li', `schedule-row type-${type}${QUIET.includes(type) && !item.ref ? ' is-quiet' : ''}${FEATURE.includes(type) ? ' is-feature' : ''}`);
       row.id = `schedule-row-${i}`;
       const [start, end] = String(item.time || '').split(/\s*[–—~-]\s*/);
       const time = node('span', 'schedule-time');
@@ -506,7 +512,7 @@
           const link = node(talk.ref ? 'a' : 'div', 'schedule-talk');
           if (talk.ref) link.href = `#${talk.ref}`;
           const text = node('span', 'schedule-talk-text');
-          text.append(node('small', '', talk.label || ''), rich('span', '', talk.title || 'Title to be announced'));
+          text.append(node('small', '', shortLabel(type, talk.label)), rich('span', '', talk.title || 'Title to be announced'));
           link.append(text);
           const who = speakerBlock(talk);
           if (who) link.append(who);
@@ -709,6 +715,14 @@
     const menu = $('section-menu');
     new IntersectionObserver(([entry]) => fab.classList.toggle('show', !entry.isIntersecting))
       .observe(document.querySelector('.hero-art'));
+    // 맨 위로 버튼은 위로 스크롤할 때만 보여 내용을 덜 가린다
+    let lastY = scrollY;
+    addEventListener('scroll', () => {
+      const dy = scrollY - lastY;
+      if (Math.abs(dy) < 6) return;
+      lastY = scrollY;
+      fab.classList.toggle('is-up', dy < 0);
+    }, { passive: true });
     const close = () => { if (menu.open) menu.close(); };
     $('menu-open').addEventListener('click', () => {
       renderSavedList();
