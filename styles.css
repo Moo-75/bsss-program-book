@@ -584,9 +584,11 @@ a.schedule-talk:active{transform:scale(.99)}
 .lightbox{width:min(100% - 24px,940px);max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:18px;background:var(--paper);color:var(--ink);overflow:visible}
 .lightbox::backdrop{background:rgba(10,32,64,.82)}
 .lightbox[open]::backdrop{animation:fade .25s}
-.lightbox figure{margin:0}
+.lightbox figure{position:relative;margin:0}
+.lightbox .lightbox-old{position:absolute;left:0;top:0;pointer-events:none}
 .lightbox img{display:block;width:100%;height:auto;max-height:calc(100dvh - 190px);aspect-ratio:3/2;object-fit:contain;border-radius:18px 18px 0 0;background:var(--paper-2);touch-action:pan-y;user-select:none}
-.lightbox figcaption{padding:14px 18px 0;text-align:center}
+/* 이름이 한 줄이든 두 줄이든 창 높이가 같아야 넘길 때 흔들리지 않는다 */
+.lightbox figcaption{display:flex;flex-direction:column;justify-content:center;min-height:86px;padding:14px 18px 0;text-align:center}
 .lightbox figcaption strong{display:block;font-size:1.02rem;line-height:1.35}
 .lightbox figcaption span{display:block;margin-top:2px;color:var(--muted);font-size:.88rem}
 .lightbox-bar{display:flex;justify-content:center;align-items:center;gap:16px;padding:10px 0 14px;font-family:var(--display);color:var(--blue);font-size:.85rem}

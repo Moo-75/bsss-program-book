@@ -442,17 +442,47 @@
   }
 
   // 사진 크게 보기: 누른 사진 자리에서 커지고, 옆으로 밀거나 화살표로 넘긴다
-  const lightbox = { items: [], at: 0 };
-  function showShot(at, step) {
-    const { items } = lightbox;
-    lightbox.at = (at + items.length) % items.length;
-    const item = items[lightbox.at];
+  const lightbox = { items: [], at: 0, ready: new Map() };
+  // 사진을 미리 받아 풀어 둔다. 준비가 끝난 뒤에 바꿔야 빈 화면이 번쩍이지 않는다
+  function preloadShot(at) {
+    const { items, ready } = lightbox;
+    const src = items[(at + items.length) % items.length].photo;
+    if (!ready.has(src)) {
+      const img = new Image();
+      img.src = src;
+      // 디코딩 신호가 늦는 기기에서도 다 받은 뒤 0.15초 안에는 넘어간다
+      const loaded = new Promise(resolve => { img.onload = () => setTimeout(resolve, 150); img.onerror = resolve; });
+      ready.set(src, { img, done: Promise.race([img.decode().catch(() => {}), loaded]) });
+    }
+    return ready.get(src).done;
+  }
+  function paintShot(fade) {
+    const { items, at } = lightbox;
+    const item = items[at];
     const img = $('lightbox-img');
+    document.querySelectorAll('.lightbox-old').forEach(el => el.remove());
+    if (fade && !reducedMotion() && img.animate) {
+      // 이전 사진을 위에 겹쳐 두고 서서히 걷어 낸다
+      const old = img.cloneNode();
+      old.removeAttribute('id');
+      old.alt = '';
+      old.className = 'lightbox-old';
+      img.after(old);
+      old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-out', fill: 'forwards' }).onfinish = () => old.remove();
+    }
     img.src = item.photo; img.alt = item.name || '';
     $('lightbox-name').textContent = item.name || '';
     $('lightbox-detail').textContent = join(item.detail, String(item.group || '').replace(/^In /, ''));
-    $('lightbox-count').textContent = `${lightbox.at + 1} / ${items.length}`;
-    if (step && !reducedMotion() && img.animate) img.animate([{ opacity: 0, transform: `translateX(${step * 48}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    $('lightbox-count').textContent = `${at + 1} / ${items.length}`;
+  }
+  function showShot(at, step) {
+    at = (at + lightbox.items.length) % lightbox.items.length;
+    lightbox.at = at;
+    const ready = preloadShot(at);
+    if (step) ready.then(() => { if (lightbox.at === at) paintShot(true); });
+    else paintShot(false);
+    preloadShot(at + 1);
+    preloadShot(at - 1);
   }
   function openLightbox(items, at, from) {
     lightbox.items = items;
