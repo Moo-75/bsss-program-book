@@ -656,6 +656,12 @@
       if (item.ref && !item.talks) {
         const a = node('a', 'schedule-title', titleText);
         a.href = `#${item.ref}`;
+        // 기조강연은 강연 제목도 함께 보여 준다 (keynote 목록에서 가져오므로 제목은 한 곳만 고치면 된다)
+        const lecture = type === 'keynote' && list('keynote').find((talk, k) => entryId('keynote', talk, k) === item.ref);
+        if (lecture && lecture.title) {
+          a.classList.add('has-topic');
+          a.append(rich('span', 'schedule-topic', lecture.title));
+        }
         head.append(a);
       } else {
         head.append(node('span', 'schedule-title', titleText));
