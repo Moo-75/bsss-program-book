@@ -695,9 +695,10 @@
   }
 
   // 시간표의 세로선을 축삭처럼 써서, 스크롤하면 신호가 선을 따라 내려가고 닿은 아이콘이 반짝인다.
-  // 행사 당일에는 지금 진행 중인 순서(stopRow: 줄 번호)까지만 내려가 그 아이콘에 멈추고, 닿으면 그 줄이 빛난다(is-lit).
-  // 다음 순서가 시작되면 멈추는 자리도 옮겨 간다. 다른 날과 모든 순서가 끝난 뒤에는 끝까지 내려간다
-  let stopRow = null;
+  // 지금 시각에 해당하는 순서(stopRow: 줄 번호)까지만 내려가 그 아이콘에 멈추고, 닿으면 그 줄이 빛난다(is-lit).
+  // 다음 순서가 시작되면 멈추는 자리도 옮겨 간다. 행사일이 아니어도 시각만 보고 똑같이 멈추되,
+  // 파란 칸(is-now)과 NOW 띠는 당일에만 나온다. 해당하는 순서가 없는 시각에는 끝까지 내려간다(당일 시작 전에는 첫 순서에서 기다린다)
+  let stopRow = null, stopLit = false;
   let moveSignal = () => {};
   function setupSignal() {
     const host = $('schedule-content');
@@ -728,7 +729,7 @@
       spark.style.transform = `translateY(${at}px)`;
       axon.classList.toggle('is-running', at > 0 && at < limit);
       marks.forEach((mark, i) => mark.classList.toggle('is-fired', at > 0 && at >= mid[i] - first - 2));
-      rows.forEach((row, i) => row.classList.toggle('is-lit', i === stopRow && row.classList.contains('is-now') && reach >= limit && at >= limit - 2));
+      rows.forEach((row, i) => row.classList.toggle('is-lit', i === stopRow && stopLit && reach >= limit && at >= limit - 2));
       if (at !== goal) request();
     };
     const request = () => { if (!frame) frame = requestAnimationFrame(step); };
@@ -748,10 +749,12 @@
     const today = !!event.date && localDate(now) === event.date;
     document.documentElement.classList.toggle('has-live', false);
     live.hidden = true;
-    stopRow = null;
-    if (!today || !rows.length) { banner.hidden = true; moveSignal(); return; }
     const minutes = now.getHours() * 60 + now.getMinutes();
     const times = scheduleTimes(entries);
+    const running = times.findIndex((t, i) => rows[i] && t.start != null && t.start <= minutes && (t.end == null || minutes < t.end));
+    stopRow = running === -1 ? null : running;
+    stopLit = running !== -1;
+    if (!today || !rows.length) { banner.hidden = true; moveSignal(); return; }
     let current = -1, next = -1;
     times.forEach((t, i) => {
       if (!rows[i]) return;
@@ -761,8 +764,7 @@
       else if (t.start <= minutes) { rows[i].classList.add('is-now'); current = i; }
       else if (next === -1) { rows[i].classList.add('is-next'); next = i; }
     });
-    if (current !== -1) stopRow = current;
-    else if (next !== -1) stopRow = next;
+    if (current === -1 && next !== -1) stopRow = next;
     moveSignal();
     const lines = [];
     const line = (label, i) => {
