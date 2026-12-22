@@ -515,6 +515,12 @@ a.schedule-talk:active{transform:scale(.99)}
 .schedule-mark{transition:border-color .3s}
 .schedule-mark.is-fired{border-color:var(--blue);animation:synapse .8s ease-out}
 @keyframes synapse{0%{box-shadow:0 0 0 0 rgba(14,90,170,.6)}35%{transform:scale(1.14)}100%{box-shadow:0 0 0 16px rgba(14,90,170,0);transform:none}}
+/* 신호가 지금 진행 중인 순서에 멈추면 줄과 아이콘이 은은하게 숨쉬듯 빛난다 */
+.schedule-row.is-lit{z-index:1;animation:row-glow 2.4s ease-in-out infinite}
+.schedule-row.is-lit .schedule-mark{animation:mark-arrive .7s ease-out,mark-glow 2.4s ease-in-out .7s infinite}
+@keyframes row-glow{0%,100%{box-shadow:0 0 0 2px rgba(130,175,221,.55),0 0 14px 2px rgba(14,90,170,.3)}50%{box-shadow:0 0 0 4px rgba(130,175,221,.8),0 0 30px 9px rgba(14,90,170,.55)}}
+@keyframes mark-arrive{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.95)}40%{transform:scale(1.22)}100%{transform:none;box-shadow:0 0 0 20px rgba(255,255,255,0)}}
+@keyframes mark-glow{0%,100%{box-shadow:0 0 6px 1px rgba(255,255,255,.45)}50%{box-shadow:0 0 18px 6px rgba(255,255,255,.9)}}
 /* 지난 순서는 글자만 옅게 (줄 전체를 옅게 하면 신호선이 아이콘 위로 올라온다) */
 .schedule-row.is-past{opacity:1}
 .schedule-row.is-past>.schedule-time,.schedule-row.is-past>.schedule-info,.schedule-row.is-past .schedule-icon{opacity:.45}

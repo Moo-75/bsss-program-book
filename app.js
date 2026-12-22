@@ -695,13 +695,15 @@
   }
 
   // 시간표의 세로선을 축삭처럼 써서, 스크롤하면 신호가 선을 따라 내려가고 닿은 아이콘이 반짝인다.
-  // 행사 당일에는 스크롤 대신 현재 시각을 따라 진행 중인 순서에 머문다 (liveSpot: 줄 번호와 진행 정도)
-  let liveSpot = null;
+  // 행사 당일에는 지금 진행 중인 순서(stopRow: 줄 번호)까지만 내려가 그 아이콘에 멈추고, 닿으면 그 줄이 빛난다(is-lit).
+  // 다음 순서가 시작되면 멈추는 자리도 옮겨 간다. 다른 날과 모든 순서가 끝난 뒤에는 끝까지 내려간다
+  let stopRow = null;
   let moveSignal = () => {};
   function setupSignal() {
     const host = $('schedule-content');
     const marks = [...host.querySelectorAll('.schedule-mark')];
     if (marks.length < 2 || reducedMotion()) return;
+    const rows = marks.map(mark => mark.closest('.schedule-row'));
     const axon = node('div', 'axon');
     axon.setAttribute('aria-hidden', 'true');
     const fill = node('i', 'axon-fill'), spark = node('i', 'axon-spark');
@@ -714,14 +716,9 @@
       const boxes = marks.map(mark => mark.getBoundingClientRect());
       const mid = boxes.map(b => b.top + b.height / 2 - top);
       const first = mid[0], length = mid[mid.length - 1] - first;
-      let goal;
-      if (liveSpot) {
-        const next = mid[Math.min(liveSpot.row + 1, mid.length - 1)];
-        goal = mid[liveSpot.row] + (next - mid[liveSpot.row]) * liveSpot.part - first;
-      } else {
-        goal = innerHeight * .6 - top - first;
-      }
-      goal = Math.max(0, Math.min(length, goal));
+      const reach = innerHeight * .6 - top - first;
+      const limit = stopRow === null ? length : mid[stopRow] - first;
+      const goal = Math.max(0, Math.min(limit, reach));
       at += (goal - at) * .16;
       if (Math.abs(goal - at) < .5) at = goal;
       axon.style.left = `${boxes[0].left + boxes[0].width / 2 - host.getBoundingClientRect().left}px`;
@@ -729,8 +726,9 @@
       axon.style.height = `${length}px`;
       fill.style.transform = `scaleY(${length ? at / length : 0})`;
       spark.style.transform = `translateY(${at}px)`;
-      axon.classList.toggle('is-running', at > 0 && (at < length || !!liveSpot));
+      axon.classList.toggle('is-running', at > 0 && at < limit);
       marks.forEach((mark, i) => mark.classList.toggle('is-fired', at > 0 && at >= mid[i] - first - 2));
+      rows.forEach((row, i) => row.classList.toggle('is-lit', i === stopRow && row.classList.contains('is-now') && reach >= limit && at >= limit - 2));
       if (at !== goal) request();
     };
     const request = () => { if (!frame) frame = requestAnimationFrame(step); };
@@ -750,7 +748,7 @@
     const today = !!event.date && localDate(now) === event.date;
     document.documentElement.classList.toggle('has-live', false);
     live.hidden = true;
-    liveSpot = null;
+    stopRow = null;
     if (!today || !rows.length) { banner.hidden = true; moveSignal(); return; }
     const minutes = now.getHours() * 60 + now.getMinutes();
     const times = scheduleTimes(entries);
@@ -763,12 +761,8 @@
       else if (t.start <= minutes) { rows[i].classList.add('is-now'); current = i; }
       else if (next === -1) { rows[i].classList.add('is-next'); next = i; }
     });
-    if (current !== -1) {
-      const { start, end } = times[current];
-      liveSpot = { row: current, part: end > start ? Math.min(1, (minutes - start) / (end - start)) : 0 };
-    } else {
-      liveSpot = { row: next !== -1 ? next : rows.length - 1, part: 0 };
-    }
+    if (current !== -1) stopRow = current;
+    else if (next !== -1) stopRow = next;
     moveSignal();
     const lines = [];
     const line = (label, i) => {
