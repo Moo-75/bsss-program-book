@@ -5,14 +5,13 @@
       - 강대시: 비고 요청에 따라 연구실 대신 학력으로 소개(bio). 발표자 사진은 oral presentation.zip·rewarded talk.zip(김하린은 따로 받은 사진)
       - 연구실: 2026-12-22 받은 연구실_목록.xlsx·KBRI 연구실 사진.zip 기준. 서병창(SIGNAL LAB)은 변경 안내, 백명인(Locomotor Evo-Devo)은 별도 확인에 따라 목록과 다르게 씀
       - 시상 부문: 임시 항목. 경품·이벤트: 올해 내용이 정해질 때까지 비워 둠
-      실제 정보로 바꾼 뒤 draft 줄을 지우면 상단의 "임시 데이터" 안내가 사라집니다. */
+      "임시 데이터" 안내(draft)는 2026-12-24 피드백에 따라 지움. 다시 띄우려면 draft: "문구" 줄을 넣는다. */
 window.SYMPOSIUM = {
-  draft: "Draft data. Award categories are placeholders.",
   event: {
     date: "2027-01-14",
     dateLabel: "2027. 01. 14 (THU)",
     venue: "DGIST E7, L29",
-    venueNote: "Venue details and directions will be announced.",
+    venueNote: "",
     mapUrl: ""
   },
   notices: [],
@@ -83,8 +82,8 @@ window.SYMPOSIUM = {
     {"number": "03", "title": "Slitrk paralogs configure excitatory synaptic specificity via different extracellular and intracellular mechanisms", "speaker": "Byeongchan Kim", "affiliation": "Synapse Disorder Laboratory, DGIST", "keywords": "Slitrk paralogs, Synaptic cell adhesion molecules, Excitatory synaptic specificity, Hippocampal microcircuits", "abstract": "Synapses are basic elementary units of neural information transfer that connect neurons into specifically wired neural circuits. During development, synapses undergo seemingly distinct stages of biological processes that are shaped by diverse actions of synaptic cell-adhesion molecules (CAMs), which are involved in dictating synapse assembly, specification of synaptic properties, synaptic plasticity, and even synapse elimination. Among these, vertebrate neural circuit properties are shaped by synaptic cell adhesion molecules (CAMs). CAMs often have multiple paralogs but the possible redundancy of such paralogs remains underexplored. Using circuit-specific conditional knockout (cKO) mice deficient for Slitrk1 and Slitrk2, we show that these paralogs lack specific laminar expression in mature hippocampal neurons but divergently guide the specificity of neural circuits in distinct hippocampal subfields. Slitrk1 and Slitrk2 regulate distinct facets of excitatory synaptic properties in a microcircuit-dependent manner through binding to LAR-RPTPs, and additionally in the case of Slitrk2, through binding to PDZ domain-containing proteins and TrkB. Analyses of Slitrk2 V89M knock-in mice revealed that this schizophrenia-associated substitution acts uniquely as a loss-of-function mutation in some microcircuits to impair excitatory synaptic transmission, asynchronous release, and spatial reference memory. These findings demonstrate that even structurally and biochemically similar synaptic CAMs can play completely distinct roles in specifying neural circuit architecture.", "photo": "./assets/speakers/byeongchan-kim.jpg", "time": "16:30"}
   ],
   awards: [
-    {"name": "Best Oral Presentation Award", "detail": "Award for the best oral presentation (placeholder)"},
-    {"name": "Best Poster Award", "detail": "Award for the best poster presentation (placeholder)"}
+    {"name": "Best Oral Presentation Award"},
+    {"name": "Best Poster Award"}
   ],
   prizes: [],   // 올해 경품·이벤트가 정해지면 넣기 (예시는 README.md)
   laboratories: [

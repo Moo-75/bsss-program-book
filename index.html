@@ -90,32 +90,27 @@
 
     <section class="section" id="schedule" aria-labelledby="schedule-title">
       <div class="section-head"><span class="section-no">01</span><h2 id="schedule-title">SCHEDULE</h2></div>
-      <p class="section-desc">The full day at a glance. On the day, the session in progress is highlighted.</p>
       <div id="now-banner" class="now-banner" hidden aria-live="polite"></div>
       <div id="schedule-content" class="content"></div>
     </section>
 
     <section class="section" id="keynote" aria-labelledby="keynote-title">
       <div class="section-head"><span class="section-no">02</span><h2 id="keynote-title">KEYNOTE LECTURE</h2></div>
-      <p class="section-desc">Speaker profiles and lecture abstracts.</p>
       <div id="keynote-content" class="content"></div>
     </section>
 
     <section class="section" id="oral" aria-labelledby="oral-title">
       <div class="section-head"><span class="section-no">03</span><h2 id="oral-title">ORAL PRESENTATION</h2></div>
-      <p class="section-desc">Tap a title to read the abstract.</p>
       <div id="oral-content" class="content"></div>
     </section>
 
     <section class="section" id="rewarded" aria-labelledby="rewarded-title">
       <div class="section-head"><span class="section-no">04</span><h2 id="rewarded-title">REWARDED TALK</h2></div>
-      <p class="section-desc">Presenters and their research.</p>
       <div id="rewarded-content" class="content"></div>
     </section>
 
     <section class="section" id="posters" aria-labelledby="posters-title">
       <div class="section-head"><span class="section-no">05</span><h2 id="posters-title">POSTER SESSION</h2></div>
-      <p class="section-desc">Search by poster number, presenter, title or affiliation.</p>
       <details class="poster-map" id="poster-map">
         <summary><span>POSTER MAP</span><span class="plus" aria-hidden="true"></span></summary>
         <div class="map-body" id="poster-map-body"></div>
@@ -135,13 +130,11 @@
 
     <section class="section" id="flash" aria-labelledby="flash-title">
       <div class="section-head"><span class="section-no">06</span><h2 id="flash-title">FLASH TALK</h2></div>
-      <p class="section-desc">Short talks introducing ongoing research.</p>
       <div id="flash-content" class="content"></div>
     </section>
 
     <section class="section" id="awards" aria-labelledby="awards-title">
       <div class="section-head"><span class="section-no">07</span><h2 id="awards-title">AWARD CEREMONY</h2></div>
-      <p class="section-desc">Award categories and ceremony details.</p>
       <div id="awards-content" class="content"></div>
     </section>
 
@@ -152,11 +145,11 @@
           <summary><span>VENUE &amp; DIRECTIONS</span><span class="plus" aria-hidden="true"></span></summary>
           <div class="detail-body">
             <p class="venue-name" data-event="venue">DGIST E7, L29</p>
-            <p class="muted" data-event="venueNote">Venue details and directions will be announced.</p>
+            <p class="muted" data-event="venueNote" hidden></p>
             <p class="map-links" id="map-links"></p>
           </div>
         </details>
-        <details>
+        <details id="prizes">
           <summary><span>PRIZES &amp; EVENTS</span><span class="plus" aria-hidden="true"></span></summary>
           <div class="detail-body" id="prizes-content"></div>
         </details>
@@ -173,7 +166,6 @@
           <div class="detail-body share-site">
             <img src="./assets/site-qr.svg" width="180" height="180" alt="QR code for this program book" loading="lazy">
             <div>
-              <p>Show this QR code to the person next to you, or send them the link.</p>
               <p class="muted">Add it to your home screen to open it like an app. Once opened, it also works offline.</p>
               <button class="share" id="share-site" type="button">Share link</button>
             </div>

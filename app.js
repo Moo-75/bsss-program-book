@@ -810,7 +810,7 @@
         const [first, ...rest] = event.venue.replace(/,/g, '').split(/\s+/);
         el.replaceChildren(document.createTextNode(first), node('br'), document.createTextNode(rest.join(' ')));
       } else if (event[key]) {
-        el.textContent = event[key];
+        el.textContent = event[key]; el.hidden = false;
       }
     });
     const venue = event.venue || 'DGIST';
@@ -1065,7 +1065,7 @@
     requestAnimationFrame(() => requestAnimationFrame(() => art.classList.add('art-ready')));
     addEventListener('scroll', () => { if (!artTicking) { artTicking = true; requestAnimationFrame(scatter); } }, { passive: true });
 
-    const targets = document.querySelectorAll('.section-head, .section-desc, .section .content, .info-list, .hero-intro');
+    const targets = document.querySelectorAll('.section-head, .section .content, .info-list, .hero-intro');
     const observer = new IntersectionObserver(items => items.forEach(item => {
       if (!item.isIntersecting) return;
       item.target.classList.add('in');
@@ -1109,6 +1109,7 @@
     renderSimple('awards-content', list('awards'), 'Award categories and the ceremony order will appear here once confirmed.', 'Awards coming soon');
     renderSimple('laboratories-content', list('laboratories'), 'Participating laboratories coming soon.');
     renderCommittee();
+    $('prizes').hidden = !list('prizes').length;
     renderSimple('prizes-content', list('prizes'), 'Prizes and events will appear here once decided.');
     $('poster-search').addEventListener('input', renderPosters);
     $('clear-search').addEventListener('click', () => { $('poster-search').value = ''; renderPosters(); $('poster-search').focus(); });
