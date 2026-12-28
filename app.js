@@ -1106,7 +1106,6 @@
     setInterval(updateNow, 30000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) updateNow(); });
     ['keynote', 'oral', 'flash', 'rewarded'].forEach(renderTalks);
-    renderSimple('awards-content', list('awards'), 'Award categories and the ceremony order will appear here once confirmed.', 'Awards coming soon');
     renderSimple('laboratories-content', list('laboratories'), 'Participating laboratories coming soon.');
     renderCommittee();
     $('prizes').hidden = !list('prizes').length;

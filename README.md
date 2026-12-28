@@ -44,7 +44,6 @@ window.SYMPOSIUM = {
   posterMap: { note: "안내 문구(선택)", areas: [{ name: "E7 로비 A", rows: [["P01", "P02", "P03"], ["P04", "P05", "P06"]], entrance: "bottom" }] },
   flash:    [{ number: "01", title: "발표 제목", speaker: "발표자", affiliation: "소속" }],
   rewarded: [{ number: "01", title: "발표 제목", speaker: "발표자", affiliation: "소속", abstract: "초록" }],
-  awards:   [{ name: "시상 부문", detail: "설명" }],
   laboratories: [{ name: "연구실 이름", detail: "기관 및 책임교수" }],
   committee:    [{ name: "분과 이름", members: [{ name: "위원 이름", role: "Head", photo: "assets/committee/파일.webp" }] }]
 };
@@ -66,7 +65,7 @@ window.SYMPOSIUM = {
 - **저장(★)**: 발표·포스터 오른쪽의 별을 누르면 그 기기에 저장됩니다. 포스터는 "저장한 포스터"만 모아 볼 수 있고, MENU 아래에 저장 목록이 나옵니다.
 - **공지**: `data.js`에 `notices: [{ time: "10:20", title: "제목", detail: "내용" }]`를 넣으면 맨 위에 파란 공지로 표시됩니다.
 - **업데이트 알림**: 열어 둔 화면은 3분마다 `data.js`를 다시 확인하고, 바뀌었으면 "새로고침" 알림을 띄웁니다. (GitHub Pages 반영까지 최대 10분쯤 걸릴 수 있습니다.)
-- **오프라인**: 한 번 연 뒤에는 연결이 끊겨도 열립니다(`sw.js`). 화면·데이터는 최신을 먼저 받고 3초 안에 안 오면 저장본을 씁니다. 이미지·글꼴 파일을 **같은 이름으로 교체**했다면 `sw.js`의 `CACHE` 이름(현재 `bsss15-v36`)을 올려 주세요.
+- **오프라인**: 한 번 연 뒤에는 연결이 끊겨도 열립니다(`sw.js`). 화면·데이터는 최신을 먼저 받고 3초 안에 안 오면 저장본을 씁니다. 이미지·글꼴 파일을 **같은 이름으로 교체**했다면 `sw.js`의 `CACHE` 이름(현재 `bsss15-v37`)을 올려 주세요.
 - **홈 화면 추가**: `manifest.webmanifest`와 `assets/icon-*.png`.
 - **예시 데이터 미리보기**: 주소 뒤에 `?demo=1`을 붙이면 `data-demo.js`의 가짜 데이터로 모든 기능을 볼 수 있습니다. 예: `?demo=1&now=2027-01-21T11:10`. 실제 방문자에게는 보이지 않습니다.
 - **D-day**: 행사 전에는 첫 화면에 D-n, 당일에는 TODAY가 표시됩니다.

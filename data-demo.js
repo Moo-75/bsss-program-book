@@ -17,7 +17,7 @@
       { time: '13:00–13:40', type: 'flash', title: 'Flash Talk', location: 'E7 L29', ref: 'flash' },
       { time: '13:40–15:10', type: 'poster', title: 'Poster Session', location: 'E7 Lobby', ref: 'posters' },
       { time: '15:10–16:00', type: 'rewarded', title: 'Rewarded Talk', location: 'E7 L29', ref: 'rewarded' },
-      { time: '16:00–16:30', type: 'award', title: 'Award Ceremony & Closing', location: 'E7 L29', ref: 'awards' }
+      { time: '16:00–16:30', type: 'award', title: 'Award Ceremony & Closing', location: 'E7 L29' }
     ],
     keynote: [{ number: '01', title: 'Sample keynote title', speaker: 'Sample Speaker', affiliation: 'Sample University', time: '10:00', bio: 'Sample speaker biography.', abstract, publications: ['Sample publication 1', 'Sample publication 2'] }],
     oral: talks(4, 'oral', ['10:50', '11:05', '11:20', '11:35']),
@@ -31,7 +31,6 @@
     },
     flash: talks(5, 'flash talk'),
     rewarded: talks(2, 'Rewarded Talk', ['15:10', '15:35']),
-    awards: [{ name: 'Sample award 1', detail: 'Sample description' }, { name: 'Sample award 2', detail: 'Sample description' }],
     laboratories: [{ name: 'Sample Laboratory 1', detail: 'Sample PI' }, { name: 'Sample Laboratory 2', detail: 'Sample PI' }],
     committee: [{ name: 'Sample team', detail: 'Member A, Member B' }]
   };
