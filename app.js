@@ -282,40 +282,78 @@
 
   // 포스터 배치도: data.js의 posterMap을 그린다. 없으면 포스터 번호(또는 예시 번호)로 임시 배치도를 만든다
   const boardId = number => `map-${String(number).replace(/[^\w-]/g, '')}`;
+  // 실제 자리대로 그린 평면도 (data.js의 posterMap.plan): 벽·문·관람 방향은 SVG, 안내데스크와 포스터 판은 그 위에 얹는다
+  function planMap(plan, makeBoard) {
+    const { width: w, height: h, wall: [left, right, bottom], doors, route, desk } = plan;
+    const place = (el, [x, y, bw, bh]) => {
+      el.style.left = `${x / w * 100}%`; el.style.top = `${y / h * 100}%`;
+      el.style.width = `${bw / w * 100}%`; el.style.height = `${bh / h * 100}%`;
+      return el;
+    };
+    const box = node('div', 'map-area map-plan');
+    box.style.aspectRatio = `${w} / ${h}`;
+    const gaps = [...doors].sort((a, b) => a[0] - b[0]);
+    let x = left, walls = `M${left} 0V${bottom}`;
+    gaps.forEach(([dx, dw]) => { walls += `M${x} ${bottom}H${dx}`; x = dx + dw; });
+    walls += `M${x} ${bottom}H${right}V0`;
+    const [start, ...curves] = route;
+    const line = `M${start.join(' ')}` + curves.map(c => `C${c.map(p => p.join(' ')).join(' ')}`).join('');
+    const [ex, ey] = curves[curves.length - 1][2];
+    const art = node('div', 'plan-art');
+    art.setAttribute('aria-hidden', 'true');
+    art.innerHTML = `<svg viewBox="0 0 ${w} ${h}"><path class="plan-wall" d="${walls}"/>`
+      + gaps.map(([dx, dw]) => `<path class="plan-door" d="M${dx} ${bottom}h${dw}"/>`).join('')
+      + `<path class="plan-route" d="${line}"/><path class="plan-route" d="M${ex + 3} ${ey - 2.4}L${ex} ${ey}l3 2.4"/></svg>`;
+    box.append(art, node('span', 'plan-name', plan.label || ''));
+    if (desk) box.append(place(node('span', 'plan-desk', desk.label), desk.box));
+    gaps.filter(d => d[2]).forEach(([dx, dw, name]) => {
+      const tag = node('span', 'map-entrance', name);
+      tag.style.left = `${(dx + dw / 2) / w * 100}%`;
+      box.append(tag);
+    });
+    Object.entries(plan.boards).forEach(([number, at]) => box.append(place(makeBoard(number), at)));
+    return box;
+  }
   function renderPosterMap() {
     const body = $('poster-map-body');
     const posters = list('posters');
     const numbers = posters.map((item, index) => entryNumber(item, index));
+    const plan = data.posterMap && data.posterMap.plan;
     const config = data.posterMap && Array.isArray(data.posterMap.areas) ? data.posterMap : null;
     const chunk = (items, size) => Array.from({ length: Math.ceil(items.length / size) }, (_, i) => items.slice(i * size, i * size + size));
     const placeholder = Array.from({ length: 24 }, (_, i) => `P${String(i + 1).padStart(2, '0')}`);
     const areas = config ? config.areas : [{ name: event.venue ? `${event.venue} poster area` : 'Poster area', rows: chunk(numbers.length ? numbers : placeholder, 6), entrance: 'bottom' }];
     const nodes = [];
-    if (!config) {
+    const makeBoard = number => {
+      const exists = numbers.includes(String(number));
+      const board = node(exists ? 'a' : 'span', `board${exists ? '' : ' is-empty'}`, number);
+      board.id = boardId(number);
+      board.dataset.number = number;
+      if (exists) {
+        const index = numbers.indexOf(String(number));
+        board.href = `#${entryId('posters', posters[index], index)}`;
+        board.setAttribute('aria-label', `${number} ${posters[index].title || ''}`);
+        board.addEventListener('click', e => { if (location.hash === board.hash) { e.preventDefault(); openFromHash(); } });
+      }
+      return board;
+    };
+    if (plan) {
+      nodes.push(planMap(plan, makeBoard));
+    } else if (!config) {
       const flag = node('p', 'map-flag');
       flag.append(node('b', '', 'Draft map'), document.createTextNode(numbers.length ? ' Drawn in number order as an example. Actual positions will be announced.' : ' The real layout will appear once posters and positions are confirmed.'));
       nodes.push(flag);
     } else if (config.note) {
       nodes.push(node('p', 'map-flag', config.note));
     }
-    areas.forEach(area => {
+    if (!plan) areas.forEach(area => {
       const box = node('div', `map-area${area.entrance ? ` entrance-${area.entrance}` : ''}`);
       box.append(node('span', 'map-label', area.name || ''));
       const rows = node('div', 'map-rows');
       (area.rows || []).forEach(row => {
         const line = node('div', 'map-row');
         row.forEach(number => {
-          const exists = numbers.includes(String(number));
-          const board = node(exists ? 'a' : 'span', `board${exists ? '' : ' is-empty'}`, number);
-          board.id = boardId(number);
-          board.dataset.number = number;
-          if (exists) {
-            const index = numbers.indexOf(String(number));
-            board.href = `#${entryId('posters', posters[index], index)}`;
-            board.setAttribute('aria-label', `${number} ${posters[index].title || ''}`);
-            board.addEventListener('click', e => { if (location.hash === board.hash) { e.preventDefault(); openFromHash(); } });
-          }
-          line.append(board);
+          line.append(makeBoard(number));
         });
         rows.append(line);
       });
