@@ -947,7 +947,6 @@
     const header = document.querySelector('.tabs');
     let chosen = null;
     let shown;
-    let centering = null;   // 아직 가운데로 옮기지 않은 탭
 
     const pick = () => {
       if (chosen) return chosen;
@@ -973,17 +972,16 @@
         centerTab(tab);
       }
     };
-    // 스크롤하는 동안에는 탭 줄을 좌우로 움직이지 않고, 멈춘 뒤에 한 번만 현재 탭을 가운데로 옮긴다
-    let settle;
+    // 섹션이 바뀌면 바로 현재 탭을 가운데로 옮긴다. 빠르게 여러 섹션을 지날 때만 0.25초 간격으로 묶어 덜 출렁이게 한다
+    let movedAt = 0, later;
     const centerTab = tab => {
-      clearTimeout(settle);
-      settle = setTimeout(() => {
-        const bar = tab.parentElement;
-        const left = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
-        centering = null;
-        bar.scrollTo({ left, behavior: reducedMotion() ? 'auto' : 'smooth' });
-      }, 160);
-      centering = tab;
+      clearTimeout(later);
+      const wait = 250 - (performance.now() - movedAt);
+      if (wait > 0) { later = setTimeout(() => centerTab(tab), wait); return; }
+      movedAt = performance.now();
+      const bar = tab.parentElement;
+      const left = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
+      bar.scrollTo({ left, behavior: reducedMotion() ? 'auto' : 'smooth' });
     };
 
     document.querySelectorAll('.tabs-inner a, .sheet-links a').forEach(a => a.addEventListener('click', () => {
@@ -996,7 +994,6 @@
 
     let ticking = false;
     addEventListener('scroll', () => {
-      if (centering) centerTab(centering);   // 스크롤이 이어지면 미룬다
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => { ticking = false; update(); });
