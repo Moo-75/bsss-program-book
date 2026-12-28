@@ -18,6 +18,16 @@
     return el;
   };
   const rich = (tag, className, value) => richInto(node(tag, className), value);
+  // 초록의 Introduction/Methods/Results/Conclusion 소제목은 ABSTRACT의 하위 항목이라 라벨(제목 글꼴 대문자)과 달리 본문 글꼴의 굵은 파란 글씨로 쓴다. 소제목이 없는 초록은 한 문단 그대로
+  const abstractParts = value => {
+    const part = /^(Introduction|Methods|Results|Conclusion):\s*/;
+    if (!part.test(value)) return [rich('p', '', value)];
+    return value.split('\n').map(line => {
+      const found = line.match(part), p = node('p', 'abs-part');
+      if (found) p.append(node('strong', 'abs-label', `${found[1]}:`), ' ');
+      return richInto(p, found ? line.slice(found[0].length) : line);
+    });
+  };
   const join = (...parts) => parts.filter(Boolean).join(' · ');
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const empty = (title, description) => {
@@ -175,7 +185,7 @@
         if (item.bio) body.append(rich('p', '', item.bio));
       }
       // 플래시 토크는 초록을 받지 않으므로, 초록이 없으면 그 칸을 아예 두지 않는다
-      if (item.abstract || kind !== 'flash') body.append(node('h3', '', 'ABSTRACT'), rich('p', '', item.abstract || 'Abstract to be announced.'));
+      if (item.abstract || kind !== 'flash') body.append(node('h3', '', 'ABSTRACT'), ...abstractParts(item.abstract || 'Abstract to be announced.'));
       if (item.support) body.append(node('h3', '', 'SUPPORT'), node('p', 'support', item.support));
       if (item.keywords) body.append(node('h3', '', 'KEYWORDS'), rich('p', 'keywords', item.keywords));
       if (Array.isArray(item.references) && item.references.length) {
