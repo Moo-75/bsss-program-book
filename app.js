@@ -282,6 +282,9 @@
 
   // 포스터 배치도: data.js의 posterMap을 그린다. 없으면 포스터 번호(또는 예시 번호)로 임시 배치도를 만든다
   const boardId = number => `map-${String(number).replace(/[^\w-]/g, '')}`;
+  // 화면 폭이 좁으면 세로로 긴 배치도를 쓴다. 폭이 바뀌면(휴대폰 돌리기 등) 다시 그린다
+  const narrowMap = matchMedia('(max-width:559px)');
+  narrowMap.addEventListener?.('change', () => { renderPosterMap(); renderPosters(); });
   // 실제 자리대로 그린 평면도 (data.js의 posterMap.plan): 벽·문·관람 방향은 SVG, 안내데스크와 포스터 판은 그 위에 얹는다
   function planMap(plan, makeBoard) {
     const { width: w, height: h, wall: [left, right, bottom], doors, route, desk } = plan;
@@ -308,17 +311,22 @@
     if (desk) box.append(place(node('span', 'plan-desk', desk.label), desk.box));
     gaps.filter(d => d[2]).forEach(([dx, dw, name]) => {
       const tag = node('span', 'map-entrance', name);
-      tag.style.left = `${(dx + dw / 2) / w * 100}%`;
+      tag.style.left = `max(${(dx + dw / 2) / w * 100}%, 46px)`;
       box.append(tag);
     });
-    Object.entries(plan.boards).forEach(([number, at]) => box.append(place(makeBoard(number), at)));
+    Object.entries(plan.boards).forEach(([number, at]) => {
+      const board = place(makeBoard(number), at);
+      const [, letter, digits] = number.match(/^(\D*)(.*)$/);
+      if (plan === (data.posterMap || {}).planNarrow && letter) board.replaceChildren(node('small', '', letter), digits);   // 좁은 칸에서도 숫자가 크게
+      box.append(board);
+    });
     return box;
   }
   function renderPosterMap() {
     const body = $('poster-map-body');
     const posters = list('posters');
     const numbers = posters.map((item, index) => entryNumber(item, index));
-    const plan = data.posterMap && data.posterMap.plan;
+    const plan = data.posterMap && (narrowMap.matches && data.posterMap.planNarrow || data.posterMap.plan);
     const config = data.posterMap && Array.isArray(data.posterMap.areas) ? data.posterMap : null;
     const chunk = (items, size) => Array.from({ length: Math.ceil(items.length / size) }, (_, i) => items.slice(i * size, i * size + size));
     const placeholder = Array.from({ length: 24 }, (_, i) => `P${String(i + 1).padStart(2, '0')}`);
@@ -939,6 +947,7 @@
     const header = document.querySelector('.tabs');
     let chosen = null;
     let shown;
+    let centering = null;   // 아직 가운데로 옮기지 않은 탭
 
     const pick = () => {
       if (chosen) return chosen;
@@ -961,10 +970,20 @@
       const tab = active && byId.get(active);
       if (tab) {
         tab.setAttribute('aria-current', 'true');
+        centerTab(tab);
+      }
+    };
+    // 스크롤하는 동안에는 탭 줄을 좌우로 움직이지 않고, 멈춘 뒤에 한 번만 현재 탭을 가운데로 옮긴다
+    let settle;
+    const centerTab = tab => {
+      clearTimeout(settle);
+      settle = setTimeout(() => {
         const bar = tab.parentElement;
         const left = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
+        centering = null;
         bar.scrollTo({ left, behavior: reducedMotion() ? 'auto' : 'smooth' });
-      }
+      }, 160);
+      centering = tab;
     };
 
     document.querySelectorAll('.tabs-inner a, .sheet-links a').forEach(a => a.addEventListener('click', () => {
@@ -977,6 +996,7 @@
 
     let ticking = false;
     addEventListener('scroll', () => {
+      if (centering) centerTab(centering);   // 스크롤이 이어지면 미룬다
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => { ticking = false; update(); });
