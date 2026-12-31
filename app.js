@@ -18,16 +18,10 @@
     return el;
   };
   const rich = (tag, className, value) => richInto(node(tag, className), value);
-  // 초록의 Introduction/Methods/Results/Conclusion 소제목은 ABSTRACT의 하위 항목이라 라벨(제목 글꼴 대문자)과 달리 본문 글꼴의 굵은 파란 글씨로 쓴다. 소제목이 없는 초록은 한 문단 그대로
-  const abstractParts = value => {
-    const part = /^(Introduction|Methods|Results|Conclusion):\s*/;
-    if (!part.test(value)) return [rich('p', '', value)];
-    return value.split('\n').map(line => {
-      const found = line.match(part), p = node('p', 'abs-part');
-      if (found) p.append(node('strong', 'abs-label', `${found[1]}:`), ' ');
-      return richInto(p, found ? line.slice(found[0].length) : line);
-    });
-  };
+  // "Introduction: …"처럼 구분해 낸 초록은 구분마다 문단만 나누고, 글씨는 본문과 똑같이 둔다(2026-12-31 피드백). 구분이 없는 초록은 한 문단 그대로
+  const abstractParts = value => /^Introduction:/.test(value)
+    ? value.split('\n').map(line => rich('p', 'abs-part', line))
+    : [rich('p', '', value)];
   const join = (...parts) => parts.filter(Boolean).join(' · ');
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const empty = (title, description) => {
@@ -287,7 +281,7 @@
   narrowMap.addEventListener?.('change', () => { renderPosterMap(); renderPosters(); });
   // 실제 자리대로 그린 평면도 (data.js의 posterMap.plan): 벽·문·관람 방향은 SVG, 안내데스크와 포스터 판은 그 위에 얹는다
   function planMap(plan, makeBoard) {
-    const { width: w, height: h, wall: [left, right, bottom], doors, route, desk } = plan;
+    const { width: w, height: h, wall: [left, right, bottom], doors, route, desk, stage, seats } = plan;
     const place = (el, [x, y, bw, bh]) => {
       el.style.left = `${x / w * 100}%`; el.style.top = `${y / h * 100}%`;
       el.style.width = `${bw / w * 100}%`; el.style.height = `${bh / h * 100}%`;
@@ -307,7 +301,17 @@
     art.innerHTML = `<svg viewBox="0 0 ${w} ${h}"><path class="plan-wall" d="${walls}"/>`
       + gaps.map(([dx, dw]) => `<path class="plan-door" d="M${dx} ${bottom}h${dw}"/>`).join('')
       + `<path class="plan-route" d="${line}"/><path class="plan-route" d="M${ex + 3} ${ey - 2.4}L${ex} ${ey}l3 2.4"/></svg>`;
-    box.append(art, node('span', 'plan-name', plan.label || ''));
+    const name = node('span', 'plan-name', plan.label || '');
+    if (plan.labelAt) { name.style.left = `${plan.labelAt[0] / w * 100}%`; name.style.top = `${plan.labelAt[1] / h * 100}%`; }
+    box.append(art, name);
+    // 포스터 자리 앞쪽(위): 강단과 좌석. 좌석 줄 수는 실제와 다르다
+    if (stage) box.append(place(node('span', 'plan-stage', stage.label), stage.box));
+    if (seats) {
+      const block = place(node('span', 'plan-seats'), seats.box);
+      for (let i = 0; i < seats.rows; i++) block.append(node('i'));
+      block.append(node('b', '', seats.label));
+      box.append(block);
+    }
     if (desk) box.append(place(node('span', 'plan-desk', desk.label), desk.box));
     gaps.filter(d => d[2]).forEach(([dx, dw, name]) => {
       const tag = node('span', 'map-entrance', name);
