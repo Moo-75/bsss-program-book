@@ -51,6 +51,7 @@
   try { saved = new Set(JSON.parse(localStorage.getItem(SAVE_KEY) || '[]')); } catch (error) { /* 저장소를 쓸 수 없으면 이번 방문 동안만 유지 */ }
   let savedOnly = false;
   const PREVIEW = 5;   // 포스터·플래시 토크 목록을 접었을 때 보여 줄 개수
+  let picked = null;   // 배치도에서 누른 포스터 번호. 목록에 그 포스터만 보여 준다
   let postersAll = false;
   let flashAll = false;
   const STAR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.6l6.1-.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
@@ -257,7 +258,7 @@
       $('poster-count').textContent = '';
       return;
     }
-    const filtered = all.filter(({ item, index }) => (!savedOnly || saved.has(entryId('posters', item, index))) &&
+    const filtered = all.filter(({ item, index }) => picked ? entryNumber(item, index) === picked : (!savedOnly || saved.has(entryId('posters', item, index))) &&
       [entryNumber(item, index), item.title, item.speaker, item.affiliation, item.keywords]
         .some(value => String(value || '').toLocaleLowerCase().includes(term)));
     updateMap(term || savedOnly ? new Set(filtered.map(({ item, index }) => entryNumber(item, index))) : null);
@@ -271,7 +272,25 @@
     // 포스터가 많으면 처음 몇 개만 보여 주고 나머지는 버튼으로 편다 (검색·저장 보기에서는 전부 표시)
     const foldable = !term && !savedOnly && filtered.length > PREVIEW;
     renderEntries('posters', foldable && !postersAll ? filtered.slice(0, PREVIEW) : filtered, term);
+    if (picked) {
+      const more = node('button', 'list-more', `Show all ${all.length} posters`);
+      more.type = 'button';
+      more.addEventListener('click', () => pickPoster(picked));
+      $('posters-content').append(more);
+    }
     if (foldable) appendToggle('posters', postersAll, filtered.length, 'posters', () => { postersAll = !postersAll; renderPosters(); });
+  }
+
+  // 배치도에서 번호를 누르면 검색한 것처럼 그 포스터만 바로 아래에 보여 준다. 같은 번호를 다시 누르면 전체 목록으로 돌아간다
+  function pickPoster(number) {
+    picked = picked === number ? null : number;
+    savedOnly = false;
+    $('poster-search').value = picked || '';
+    renderPosters();
+    if (!picked) return;
+    // 배치도는 되도록 그대로 두고, 결과가 화면 아래로 벗어난 만큼만 내린다
+    const over = $('posters-content').querySelector('summary').getBoundingClientRect().bottom + 16 - innerHeight;
+    if (over > 0) scrollBy({ top: over, behavior: reducedMotion() ? 'auto' : 'smooth' });
   }
 
   // 포스터 배치도: data.js의 posterMap을 그린다. 없으면 포스터 번호(또는 예시 번호)로 임시 배치도를 만든다
@@ -345,7 +364,7 @@
         const index = numbers.indexOf(String(number));
         board.href = `#${entryId('posters', posters[index], index)}`;
         board.setAttribute('aria-label', `${number} ${posters[index].title || ''}`);
-        board.addEventListener('click', e => { if (location.hash === board.hash) { e.preventDefault(); openFromHash(); } });
+        board.addEventListener('click', e => { e.preventDefault(); pickPoster(String(number)); });
       }
       return board;
     };
@@ -926,6 +945,7 @@
     let target = document.getElementById(id);
     if (!target && id.startsWith('poster-')) {
       savedOnly = false;
+      picked = null;
       postersAll = true;
       $('poster-search').value = '';
       renderPosters();
@@ -1179,9 +1199,19 @@
     renderCommittee();
     $('prizes').hidden = !list('prizes').length;
     renderSimple('prizes-content', list('prizes'), 'Prizes and events will appear here once decided.');
-    $('poster-search').addEventListener('input', renderPosters);
-    $('clear-search').addEventListener('click', () => { $('poster-search').value = ''; renderPosters(); $('poster-search').focus(); });
-    $('saved-only').addEventListener('click', () => { savedOnly = !savedOnly; renderPosters(); });
+    $('poster-search').addEventListener('input', () => { picked = null; renderPosters(); });
+    $('clear-search').addEventListener('click', () => {
+      const typed = !picked;   // 배치도에서 고른 것을 지울 때는 휴대폰 자판을 띄우지 않는다
+      picked = null;
+      $('poster-search').value = '';
+      renderPosters();
+      if (typed) $('poster-search').focus();
+    });
+    $('saved-only').addEventListener('click', () => {
+      if (picked) { picked = null; $('poster-search').value = ''; }
+      savedOnly = !savedOnly;
+      renderPosters();
+    });
     renderPosterMap();
     renderPosters();
     watchSections();
